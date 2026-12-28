@@ -1,0 +1,48 @@
+<resources>
+    <string name="go_back">Back</string>
+    <string name="restart_system">Restart System UI</string>
+    <string name="settings_pane">Settings</string>
+    <string name="layout_heading">Layout controls</string>
+    <string name="clock_group">Clock</string>
+    <string name="clock_hint">Size and margins follow the system by default. Use 400 for regular or 700 for bold. Restart System UI once after changing the size.</string>
+    <string name="size_group">Icon size</string>
+    <string name="size_hint">Each icon scales relative to All icons. The percentage and charging bolt scale with the battery.</string>
+    <string name="spacing_group">Icon spacing</string>
+    <string name="spacing_hint">Negative values bring icons closer. Switch to mobile data to preview the 4G/5G gaps.</string>
+    <string name="margins_group">Icon margins</string>
+    <string name="margins_hint">Move the right-side icons in 0.1 dp steps. Increase the top margin to move down or the left margin to move right. Opposite margins cancel out.</string>
+    <string name="default_value">Default</string>
+    <string name="adjusted_count">Changed: %1$d</string>
+    <string name="clock_saved">Clock size saved. If it hasn’t changed, restart System UI after finishing your adjustments.</string>
+    <string name="apply_requires_scope">To apply changes, enable the module and select System UI in LSPosed.</string>
+    <string name="decrease_value">Decrease %1$s</string>
+    <string name="increase_value">Increase %1$s</string>
+    <string name="back_name_size">App name size</string>
+    <string name="back_name_weight">App name weight</string>
+    <string name="back_arrow_size">Arrow size</string>
+    <string name="back_margin">Left margin</string>
+    <string name="back_gap">Minimum gap to clock</string>
+    <string name="back_offset">Vertical offset</string>
+    <string name="back_duration">Animation duration</string>
+    <string name="back_timeout">Auto-hide</string>
+    <string name="back_never">Never</string>
+    <string name="back_seconds">%1$d s</string>
+    <string name="reset_back">Reset style and timing</string>
+    <string name="app_aliases">App nicknames</string>
+    <string name="app_blocklist">Excluded apps</string>
+    <string name="back_conditions">Go back up to eight steps between separate full-screen tasks for the same user. The source must be identifiable. Going home, locking the screen or reaching the timeout clears the history. Closed tasks won’t reopen.</string>
+    <string name="rules_none">None</string>
+    <string name="rules_count">Configured: %1$d</string>
+    <string name="alias_format">Enter one app name=nickname per line. Package names take priority over app names. Clear the list to restore the original names.</string>
+    <string name="alias_example">Google Maps=Maps\ncom.tencent.mm=Chat</string>
+    <string name="alias_error">Use an equals sign with text on both sides of each line.</string>
+    <string name="back_preview">Tap to see the clock move. A left margin of 0 keeps the link near the edge, clear of rounded corners.</string>
+    <string name="loading_apps">Loading apps…</string>
+    <string name="apps_error">Could not load apps. Your exclusions are unchanged.</string>
+    <string name="retry_apps">Retry</string>
+    <string name="exclude_help">Hide the back link when entering or leaving the selected apps.</string>
+    <string name="search_apps">Search by app or package name</string>
+    <string name="no_apps">No launchable apps found</string>
+    <string name="no_app_matches">No matching apps</string>
+    <string name="old_rule">Saved rule · App not found</string>
+</resources>

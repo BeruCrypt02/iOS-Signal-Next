@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="192" viewBox="0 0 960 192" role="img" aria-labelledby="title desc">
-  <title id="title">双卡 Wi-Fi 和 5G 状态栏效果示意</title>
-  <desc id="desc">浅色的 Wi-Fi 场景显示电池内充电闪电，深色的移动数据场景显示大号 5G。</desc>
+  <title id="title">Dual-SIM status bar with Wi-Fi and 5G</title>
+  <desc id="desc">The light panel shows Wi-Fi and a charging bolt inside the battery. The dark panel shows a large 5G label on mobile data.</desc>
   <defs>
     <linearGradient id="day" x2="1" y2=".2">
       <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#c9deff"/>

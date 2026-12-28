@@ -1,42 +1,50 @@
-# 分享机型预设
+# Sharing device presets
 
-## 上传到社区
+## Publishing to Community
 
-在「机型预设 → 社区」点「上传当前预设」，核对预览和设备信息。方案名、公开昵称各最多 24 个字符，昵称留空显示「匿名」。请勿填写个人信息。应用和服务端都会检查基础违禁词。确认后会公开昵称、方案名称、19 项布局参数、机型名称和型号、简短系统版本及显示密度。昵称未经身份认证。
+In **Presets → Community**, choose to upload the current preset. Check the preview and device details. The preset name and public nickname can each contain up to 24 characters. Leave the nickname blank to appear as Anonymous. Nicknames are unverified. Avoid personal information. The app and server both check for prohibited words.
 
-社区使用随机安装凭据识别作者及收藏，服务端保存凭据指纹。每次安装可发布 30 份预设。在「我的 → 我的发布」中可以改名、更换昵称、用当前布局更新或删除。更新后保留收藏和使用次数，推荐状态重置。删除不会移除其他人已保存的本地副本。清除应用数据、卸载或换机后会失去原有管理权限。旧版匿名投稿无法认领。新版客户端会在服务端声明支持时一并上传 25 项显示设置，旧服务自动回退到布局参数。
+**What becomes public:** Your nickname, preset name, 19 layout values, device name and model number, short system version and display density. The app also publishes 25 display settings if the server supports them. Older servers receive only the layout values alongside the preset and device details.
 
-授权管理员可在社区卡片上设置或取消推荐，最多同时推荐 20 份。管理员也可以删除任意公开预设，包括旧版匿名投稿。删除前请核对预设名称、作者和编号。只有发布者能编辑预设。
+**Managing uploads:** Community identifies authors and favorites using a random credential per installation. The server stores its fingerprint. Each installation can publish up to 30 presets. In **Presets → Mine**, manage your uploads: rename a preset, change your nickname, replace the layout with your current one or delete the preset. Updating preserves favorites and use counts but removes the preset from **Featured**. Deleting leaves other people's local copies intact.
 
-社区展示最多 100 份，含推荐和最近投稿。收藏同步按安装去重，取消后扣减。使用次数只统计成功改变布局并上报的应用操作，网络中断或限流时可能少计。使用事件只发送预设编号和随机事件编号，服务端保留事件编号一天用于去重。
+**Clearing app data, uninstalling or changing phones removes your ability to manage past uploads.** You can't claim anonymous submissions from older versions that lack a credential.
 
-## 分享文件
+**Moderation:** Authorized administrators can feature or unfeature presets from Community cards, with up to 20 featured at once. Administrators can delete any public preset, including legacy anonymous uploads. Check the preset name, author and ID before deleting. Only the publisher can edit a preset.
 
-在「机型预设 → 我的」中保存当前布局，选择「分享 → 导出 JSON 文件」。核对作者昵称、机型、系统版本和 DPI。文件可删除不希望改变的 values 字段，至少保留一项。填入默认值会重置该项。旧文件可以省略 market。仓库中的 [index.json](index.json) 用于格式测试。
+**Counts:** Community shows up to 100 presets, including featured and recent submissions. Each installation counts once per favorite. Removing a favorite reduces the count. A use counts only when applying a preset changes the layout and the app reports it successfully. Network interruptions and rate limits can cause undercounts. Each use event sends only the preset ID and a random event ID. The server keeps event IDs for one day to prevent double counting.
 
-下面的示例只修改时钟字号和左边距。
+## Sharing a JSON file
+
+Save your current layout in **Presets → Mine**, then choose **Share → Export JSON file**. Check the author nickname, model, system version and DPI. Remove keys from `values` to leave those settings unchanged. Keep at least one key. Supplying a default value resets that setting. Older files may omit `market`. The project uses [index.json](index.json) for format tests.
+
+This example changes only the clock font size (15 dp) and left margin (8 dp):
 
 ```json
 {
   "schema": 1,
-  "name": "左侧时钟",
-  "author": "AieXile",
+  "name": "Left clock",
+  "author": "BeruCrypt02",
   "model": "PLZ110",
-  "market": "一加 15T",
+  "market": "OnePlus 15T",
   "system": "ColorOS 17",
   "dpi": 560,
   "values": { "SIZE": 150, "LEFT": 80 }
 }
 ```
 
-| values 键 | 整数范围 | 单位 |
+| Keys in `values` | Integer range | Unit |
 | --- | --- | --- |
-| SIZE | 0～300 | 0.1 dp |
-| LEFT、TOP、RIGHT、BOTTOM | 0～300，10 的倍数 | 0.1 dp |
-| WEIGHT | 0～900 | 字重 |
-| ALL、SIGNAL、RAT、WIFI、BATTERY | 70～130 | 百分比 |
-| SIGNAL_WIFI、WIFI_BATTERY、SIGNAL_RAT、RAT_BATTERY | −30～100 | 0.1 dp |
-| ICON_TOP、ICON_BOTTOM、ICON_LEFT | 0～100 | 0.1 dp |
-| ICON_RIGHT | 0～300 | 0.1 dp |
+| `SIZE` | 0–300 | 0.1 dp |
+| `LEFT`, `TOP`, `RIGHT`, `BOTTOM` | 0–300, multiples of 10 | 0.1 dp |
+| `WEIGHT` | 0–900 | Font weight |
+| `ALL`, `SIGNAL`, `RAT`, `WIFI`, `BATTERY` | 70–130 | Percent |
+| `SIGNAL_WIFI`, `WIFI_BATTERY`, `SIGNAL_RAT`, `RAT_BATTERY` | −30 to 100 | 0.1 dp |
+| `ICON_TOP`, `ICON_BOTTOM`, `ICON_LEFT` | 0–100 | 0.1 dp |
+| `ICON_RIGHT` | 0–300 | 0.1 dp |
 
-时钟参数为 0 时跟随原值。RAT 表示大号 4G / 5G 制式的大小。旧预设缺少 RAT 时保留本机设置。字体开关和本机状态不会上传。单个文件上限 16 KiB，社区响应上限 256 KiB，另含本人发布和收藏的预设。请勿提交签名、账号、设备序列号或诊断日志。
+For clock settings, zero keeps the original system value. `RAT` controls the size of the large 4G/5G label. If an older preset omits `RAT`, your current size stays in effect. Schema 2 can include the SF Pro switches and font weights in `settings`. These are public when shared with a compatible server and can be selected when applying a preset. Live device status stays on the device.
+
+Local files support `SNOWFLAKE`, `PINE` and `PEAKS` for `settings.clock_custom`. On Community uploads, iOS-Signal-Next sends `NONE` for those three icons so older clients can read the preset. The saved file keeps the original icon.
+
+Each file can be up to 16 KiB. Community responses can be up to 256 KiB and also include your own uploads and favorites. Never submit signatures, account details, device serial numbers or diagnostic logs with presets.

@@ -1,213 +1,225 @@
-<h1 align="center">iOS 27 状态栏</h1>
+<h1 align="center">iOS-Signal-Next</h1>
 
-<p align="center">为一加和 OPPO 的 ColorOS 17 定制状态栏<br>圆角信号格、扇形 Wi-Fi、横向电池，搭配可调的时钟和图标间距。</p>
+<p align="center">Adjust the clock, icons and gesture bar on OnePlus and OPPO phones running ColorOS 17.</p>
 
 <p align="center">
-  <a href="https://github.com/AieXile/iOS-Signal/releases/latest"><strong>下载最新 APK</strong></a> ·
-  <a href="https://github.com/AieXile/iOS-Signal/releases">更新日志</a> ·
-  <a href="https://github.com/Xposed-Modules-Repo/io.github.aiexile.iossignal">LSPosed 仓库</a> ·
-  <a href="#安装与启用">安装与启用</a> ·
-  <a href="#机型预设">机型预设</a> ·
-  <a href="#常见问题">常见问题</a> ·
-  <a href="https://github.com/AieXile/iOS-Signal/issues">反馈问题</a>
+  <a href="https://github.com/BeruCrypt02/iOS-Signal-Next/releases"><strong>Releases</strong></a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#presets">Presets</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="https://github.com/BeruCrypt02/iOS-Signal-Next/issues">Report an issue</a>
 </p>
 
-![双卡状态栏效果示意，左侧为 Wi-Fi 和电池内闪电，右侧为大号 5G](docs/images/status-bar.svg)
+**0.1.0** · [BeruCrypt02](https://github.com/BeruCrypt02) · `io.github.berucrypt02.iossignalnext`
 
-| 布局首页 | 图标大小 | 滚动时的悬浮预览 |
-| :---: | :---: | :---: |
-| ![布局首页和悬浮导航](docs/images/layout-preview.png) | ![分别调节信号、4G 或 5G、Wi-Fi 和电池](docs/images/icon-scale.png) | ![预览在顶栏下方，下面是网络制式选项](docs/images/pinned-preview.png) |
+Choose a winter scene in **About → Appearance** or put a snowflake next to the clock under **Icons → Clock icons → Idle icon**. You can try both in the app before enabling the module.
 
-上图来自一加 15T 上的 v5.0.23 独立测试版，未接入系统界面，展示的是「本机状态」预览。正式版接入后，卡片右上角会显示「系统界面」。
+![Dual SIM with Wi-Fi and a charging bolt inside the battery on the left, and a large 5G label on the right](docs/images/status-bar.svg)
 
-## 安装与启用
+The preview card shows **System UI** in the upper right when connected. Otherwise, it shows the [device's local status](#faq).
 
-主要适用于一加、OPPO 的 **ColorOS 17**。安装包最低要求为 Android 13，框架需支持 **libxposed API 102**。其他系统或机型的适配情况可能不同。
+## Installation
 
-**ColorOS 16 实验支持**　已对照一加 15（PLK110，16.0.8.302）反馈包适配图片式 4G / 5G 和漫游标记。双卡沿用系统独立卡槽。该版本已通过 SystemUI 静态检查，显示效果仍待实机验证。
+Designed for **ColorOS 17** on OnePlus and OPPO phones. You need Android 13 or later and a framework that supports **libxposed API 102**. Compatibility varies on other devices and systems.
 
-1. 从 [GitHub Releases](https://github.com/AieXile/iOS-Signal/releases/latest) 的 **Assets** 下载并安装 APK。使用过旧版 KSU 状态栏模块的用户，请先停用它，避免重复覆盖图标。
-2. 在 LSPosed 中启用「iOS 27 状态栏」，作用域只勾选「系统界面」（`com.android.systemui`）。
-3. 重启系统界面或手机，打开「布局」查看连接状态。右上角的重启按钮需要 Root 授权。
-4. 在「预设」选择同机型布局，或在「布局」手动微调。「图标」中的「iOS 27 内置图标」默认开启，切换后需重启系统界面。
+**ColorOS 16 is experimental.** The 4G/5G and roaming indicators target the OnePlus 15 (PLK110, 16.0.8.302). Check the result on your phone, particularly with dual SIM.
 
-**从 v5.0.3 及以后版本升级**，包名和签名相同即可覆盖安装，更新后请重启系统界面。频繁重启可能触发 LSPosed 安全模式，建议集中调整后再重启。
+> **Switching from another module?** [Export your presets](#switching-from-the-original-app) first. Only enable one status bar module at a time.
+
+1. Disable any existing status bar module, including KSU overlays. Install the signed iOS-Signal-Next APK.
+2. In LSPosed, enable **iOS-Signal-Next**. Select only **System UI** (`com.android.systemui`) in its scope.
+3. Restart System UI or reboot the phone. Open **Layout** to check the connection. The restart button at the top right requires root access.
+4. Choose a layout for your model in **Presets**, or adjust it in **Layout**. **Signal Next icons** is on by default. Restart System UI after toggling it.
+
+**Updates:** Install a newer APK with the same package name and signing key. Restart System UI once after making your adjustments. Frequent restarts can trigger LSPosed safe mode.
+
+### Switching from the original app
+
+Android installs iOS-Signal-Next as a separate app. You can keep the original installation and its data. Settings and control of previous Community uploads stay with that installation.
+
+1. In the original app, save each layout as a preset and export it as JSON to Downloads. Take screenshots of your other settings.
+2. Disable the original module in LSPosed.
+3. [Install and enable iOS-Signal-Next](#installation), then reboot. Import your presets, tap **Apply** and restore your remaining switches.
+
+## Layout and icons
+
+Tap or drag the bottom bar to switch between **Layout**, **Icons**, **Presets** and **About**. Tap the current tab to scroll back to the top.
+
+Under **About → Appearance**, choose **Winter** (default), **Ocean**, **Sunset** or **Graphite**. Each palette follows the system light or dark setting. Turn off **Snowfall** to keep the winter scene still. **Reduce effects** pauses snowfall and disables blur on cards and headers in all themes. These choices stay in the settings app.
+
+Open **Icons** to change the clock, back link, notifications, network indicators, battery or gesture bar. Tap the back arrow or use the system back gesture to return to your previous scroll position.
+
+### Size and position
+
+| Under Layout | What to adjust |
+| --- | --- |
+| **Clock** | Set font size and all four margins (0–30 dp) and weight (0–900). Zero keeps the original system value. |
+| **Icon size** | Scale all icons together or adjust signal, 4G/5G, Wi-Fi and battery separately (70–130%). The overall and individual scales multiply. The percentage and charging bolt scale with the battery. |
+| **Icon spacing** | Set the gaps from signal to Wi-Fi or the large network label, and from each to the battery. Each gap ranges from −3 to 10 dp in 0.1 dp steps. |
+| **Icon margins** | Adjust all four margins of the right-hand group in 0.1 dp steps. Increase the top margin to move it down or the right margin to move it left. Bluetooth, alarms, other status icons and dynamic indicators move with signal, Wi-Fi and battery. Internal spacing stays the same. |
+
+Set size before spacing. Drag a slider to preview and tap **Apply** to save. **Reset** restores only the current group; tap **Apply** afterward. If the font size hasn't changed, finish your adjustments and restart System UI once.
+
+### Large 4G/5G label
+
+1. Under **Icons → Signal and network**, enable the large network type label. Disconnect Wi-Fi and use mobile data to see it.
+2. Go to **Layout → Icon size → 4G / 5G**, drag the slider and tap **Apply**. In **Icon spacing**, set the gaps to the signal bars and battery separately.
+3. For SF Pro, enable the Apple font for 4G/5G under **Icons → Signal and network**. This affects only the large label, which uses the system font by default. Enable custom 4G/5G weight to choose 100–900. Release the slider to save.
+
+### Signal and network
+
+- **Single and dual SIM:** Hide the small 4G/5G labels and roaming R, and control data traffic arrows separately. Four faint dots indicate a missing SIM or no service. Dual SIM shows each line independently.
+- **Combined VPN indicator:** Places the key at the lower right of the Wi-Fi icon. With this option on, disconnecting Wi-Fi also hides the VPN indicator.
+
+### Battery and charging
+
+- **SF Pro battery text:** Enable it separately under **Icons → Battery & charging**. The digits inside the horizontal battery and the percentage outside it use SF Pro tabular figures, including while charging. Custom battery weight ranges from 100 to 900. Turning it off restores 400; turning it back on recalls your last value. Presets with display settings can include both the battery and 4G/5G fonts and weights. Layout-only presets keep your font settings.
+- **Charging bolt inside the battery:** In system settings, choose the horizontal battery and set the percentage to appear inside it before enabling this option.
+
+### Gesture bar
+
+Disable other navigation bar modules first. In system settings, select gesture navigation and show the bottom bar. Enable the immersive bar under **Icons → Gesture bar**, then restart System UI. It's off by default and needs no extra LSPosed scope.
+
+Adjust the length (40–200 dp) and bottom gap (0–12 dp in 0.1 dp steps). Drag to preview and release to save and update the bar without restarting. **Reset** sets the length to 92 dp and the gap to 2.2 dp. Height stays at 4 dp.
+
+The module reduces the bottom or side navigation inset in app windows to one physical pixel and hides the bar background in landscape. It keeps the system's slide-in, retract and bounce animations, changing only how far the bar follows an upward swipe. Your system's accidental-touch settings determine which full-screen apps require two swipes to go home. Apps and keyboards may still reserve their own space. If the bar overlaps buttons, turn the option off and restart System UI.
+
+### Clock and icons
+
+- **Icon after the clock:** Choose silent and vibrate separately. If your saved settings have the old combined option enabled, both start selected. Only one icon appears, in this order: Focus mode, Do Not Disturb, silent, vibrate, alarm, headphones, NFC, Bluetooth, your chosen icon, location. Unchecked states are skipped.
+- **Automatic location icon:** On by default, with its own switch. When the slot is free, the location icon follows the clock margins. If another icon fills the slot, the module hides any duplicate location icon on the clock side. The system still controls the original right-side icon and visibility under Live Alerts. The module never reads your coordinates.
+- **Idle icon:** Choose Snowflake, Pine, Peaks, Heart, Star, Personal, Work, Sleep, Driving, Gaming or Airplane. Select **Off** to leave room for location. The **Layout** preview shows your choice.
+- **Focus mode:** Off by default. Icons respond to active Android bedtime and driving rules, ColorOS driving notifications and game mode. A regular Do Not Disturb schedule won't trigger the sleep icon.
+- **iOS-style icons and animation:** The vector location arrow, muted bell and vibrating phone scale with the clock font. The bell has a gap on each side of the slash. Do Not Disturb, alarm and headphones use [status icons from Apple's iPhone User Guide](https://support.apple.com/en-us/guide/iphone/iphef7bb57dc/ios). Icons match the clock's color and opacity and crossfade when they change. You can disable the style and animation separately.
+- **Colored clock background:** Off by default. Screen recording (red) takes priority over calls (green), then navigation (blue). ColorOS recording follows `recorder_status`; red stays while paused and clears when recording ends. Call and navigation detection depends on ongoing notification categories, so apps that omit them may go undetected. The module never reads notification text.
+
+### Status bar back (experimental)
+
+Enable **Icons → Status bar back** (off by default). For example, open a browser from WeChat, then open Taobao from the web page. Tap **◀ Browser** to return to the page, then **◀ WeChat** to return to the chat. Swiping down, long presses and multi-finger gestures won't trigger a return.
+
+- **App links:** When enabled, the back label appears for cross-app links with an identifiable source. If Live Alerts opens a link, the label returns you to the app you were using beforehand. If the ColorOS source callback is unavailable, the module checks new tasks, window launches and page changes in the destination task.
+- **Settings and notifications:** Opening system settings and tapping notifications are separate triggers, both on by default. After a notification in the shade or a banner takes you to another app, tap the name left of the clock to go back.
+- **Multiple steps:** The module keeps up to eight steps in memory. Each tap checks the current app and target task. The next label appears only after a successful return. Going home, opening Recents, locking the screen, switching users or letting the label auto-hide clears the chain. If a task expires, the module won't skip it or relaunch the app.
+- **Left margin:** The label starts near the left edge with a small gap around rounded corners and cutouts. Add 0–30 dp to move it right (default 0). It uses free space left of the clock first, moving the clock right only as needed. The original clock margin returns when the label disappears.
+- **Appearance and timing:** Tap the settings preview to see the animation. Adjust font size and weight, arrow size, minimum gap to the clock, vertical offset, animation duration (default 280 ms) and auto-hide delay (default unlimited). The Apple font covers Latin letters and digits; Chinese uses the system font. With limited space, the label shortens, shows only the arrow or disappears.
+- **App rules:** Select and save apps in the blocklist to hide the label when entering or leaving them. Search the current user's launchable apps by name or package. Saving converts matched legacy names to package rules. Unmatched rules remain until unchecked. Enter one alias per line, for example `Bilibili=Bili`. Package names also work. These rules stay on the device and aren't shared in presets.
+- **Troubleshooting:** After reproducing a problem, go to **About → Diagnostics → Collect now** and find **Status bar back** in the report. With the listener active, you can check return availability, label position, the source callback and the last decision. Manual collection includes caught exceptions. The module keeps no app-switch history and omits the blocklist and aliases from diagnostics.
+- **Scope:** Only separate full-screen tasks on the main display for the same user qualify. Shared or cleared tasks, split screen, user changes and incompatible system interfaces prevent a return. The app and system determine whether the original page survives. The module follows task changes using only the **System UI** scope.
+
+### Left-side notifications
+
+- **Position:** Notification icons and counts follow **Clock** margins even when size matching is off. Top and bottom margins shift them vertically, the left margin moves the group and the right margin adjusts the gap after the clock.
+- **Hide app icons:** Hides app notifications only in the main status bar. The notification shade and icon after the clock stay visible. Turning this off restores the previous sizing.
+- **Match the clock size:** Off by default and independent of the icon after the clock. Scale notification icons to 70–130% of the clock font size. The default 100% matches the previous behavior. Release the slider to save or use the plus and minus buttons for 1% steps. Turning it off keeps your last scale. **Reset** returns to 100%. Shapes and colors stay unchanged.
+
+## Presets
+
+Choose a layout in **Presets** and tap **Apply**. Select which layout and display settings to use (all by default), then confirm. The app backs up your current layout before each change. Restore any of the last five backups in **Mine**.
+
+| Tab | What you can do |
+| --- | --- |
+| **Featured** | Browse administrator picks. An updated preset needs a new recommendation. |
+| **Community** | See presets for your model first. Compare previews, uses and favorites. When uploading, enter a public nickname or leave it blank to appear as Anonymous. |
+| **Mine** | Save your layout, import or share JSON, and manage uploads. Keep up to 30 favorites and 30 local presets. |
+
+A preset has 19 layout values for the clock, icon sizes, spacing and margins. Full local and imported presets also include 25 display settings. Community checks server support before publishing those settings. Older servers receive only the layout values. Missing fields in older presets, such as 4G/5G size, keep their current device values. Live status stays on the device.
+
+Saving or importing a preset never uploads it. Community uses the external service at `www.aiexile.top` by default. Before sharing publicly, check the preset name, nickname, model, system version and display density. Winter icons stay in local presets and JSON files. A Community upload with one of these icons sets **Idle icon** to **Off** for compatibility. See [Sharing presets and the JSON format](presets/README.md).
+
+## FAQ
+
+**Why is 4G/5G missing from the preview?**
+
+Enable the large network label and use mobile data. The label hides on Wi-Fi, when the system can't identify the network type or when Live Alerts needs space. Depending on what the system reports, you may see 4G, 4G+, 5G, 5G+ or 5GA.
+
+**How does local device status differ from System UI?**
+
+**System UI** mirrors the status bar and its visible small icons. Local status uses only the information Android exposes to the app. Dual SIM, network type, notification icons and battery level may differ from the status bar. The preview updates only in the foreground, never reads notification text and never uploads preview data. Without an LSPosed connection, you can preview **Icons** changes but can't save them.
+
+**Why can't I edit an earlier upload?**
+
+Each installation generates a random credential. You can manage its uploads under **Mine**, even with a blank nickname. Clearing app data, uninstalling or changing phones removes that access. You can't claim, edit or delete old anonymous uploads without a linked credential. Ask an administrator to remove them.
+
+**Why haven't the icons changed after installation?**
+
+Check the LSPosed scope, safe mode and **Signal Next icons**. After restarting System UI, go to **About → Diagnostics → Collect now** to check the connection and feature compatibility. Reports stay on your device unless you share them.
+
+**Why did I see a runtime protection warning?**
+
+The module tries to show a warning when a safeguard activates. **Layout** shows paused features, the reason and a retry option. Your settings stay intact. Collect diagnostics first, then check recent changes or conflicting modules. Restarting System UI triggers a fresh check.
+
+- **Startup:** The module checks the last 20 seconds of main System UI process exits since boot. Three consecutive Java crashes, native crashes or application-not-responding events (ANRs) recorded by Android disable UI changes for that launch. Diagnostics remain available. Manual restarts, system reclamation and unknown exits break the streak. Missing records or read timeouts can affect detection. This safeguard works independently of LSPosed safe mode.
+- **Individual features:** Three exceptions of the same type at the same point within five seconds pause the affected feature and any required dependencies. Unmatched interfaces and normal icon changes don't count.
+- **Layout:** An adjustment pauses if it changes the same property on the same view at least 48 times over at least 1.5 seconds, with no gap over 100 ms. Ordinary redraws don't count. Applying a new layout resets the counter.
+
+**How do I capture an intermittent problem?**
+
+Open **About → Diagnostics → Collect now** when the problem occurs, before restarting System UI. Wait for the scan to finish, then export the diagnostic ZIP. Include the time and the steps leading up to the problem in your [issue report](https://github.com/BeruCrypt02/iOS-Signal-Next/issues).
+
+- **Diagnostic ZIP:** Includes the report at collection time (`report.txt`), the last five module startups at export time (`startup.txt`) and a copy of this module's startup logs sent to LSPosed (`lsposed.txt`). It requires no root access and excludes the System UI APK. TXT export and copying give you only the report text. The full compatibility package also includes the System UI APK and its splits.
+- **Startup records:** Once System UI obtains the application context, it sends module entry and initialization results to the app for local storage. Records may be missing if the module fails to load, startup stops early or the system restricts delivery. An entry alone doesn't prove a crash. After an upgrade, restart System UI to record the new version's startup.
+- **Original LSPosed logs:** The module can't read the full framework log. To investigate load failures or module conflicts, export the log from LSPosed and check for personal information and other modules' data. In **Diagnostics**, attach the original ZIP, LOG or TXT file. The app includes it unchanged in the next ZIP export only. It warns and skips unreadable files or files over 8 MiB. Clearing the local report also removes startup records and log copies, leaving the framework originals intact.
 
 <details>
-<summary><strong>从 v5.0.2 及更早版本迁移，请先备份再卸载</strong></summary>
+<summary>Reading the diagnostic report</summary>
 
-新版包名为 `io.github.aiexile.iossignal`，无法覆盖安装旧包。请勿同时启用两个版本。
-
-1. 截图记录功能开关和参数。将要保留的布局保存为预设，逐个导出 JSON 到「下载」等应用外目录。卸载会清除本地收藏和自动备份。
-2. 在 LSPosed 中停用旧版（`cn.aiexile.iossignal`），确认备份后卸载旧版。
-3. 按上方步骤安装和启用新版，重启手机。导入预设后点「应用」，再手动恢复功能开关。
+- **Runtime events:** The app and System UI each keep the last 160 changes, covering settings, signal and network switches, Wi-Fi, VPN, charging, icons, the clock, previews, presets and update checks. Times use the device clock. Signal level `-1` means unknown; `-2` means no SIM or no service.
+- **Display changes:** Separate histories hold 20 clock and location icon events, 20 network and network type source events, and 64 large network label events. Location entries describe the icon after the clock, the native icon's screen position and clipping, without geographic coordinates. For flicker, match timestamps and view IDs across network callbacks, pre-draw conditions, widths and reasons for skipping a draw. A submitted draw means the module called the canvas; system animations, parent views and other modules may still affect the result.
+- **Missing network label on mobile data:** In the network recheck, inspect the default network, concurrent Wi-Fi detection and sample time. Look for Wi-Fi on the same row, reserved Wi-Fi space or insufficient width for that view. The default network reflects what System UI saw when sampled. Recent large-label records show the last pre-draw and draw for each view, with consecutive counts. The system may reuse a frame, so a missing draw callback alone doesn't prove the label disappeared.
+- **View and font details:** Check measured size, position, margins, visibility, opacity and scale for status bar views. The report lists font loading for the network label and battery, last draw or current paint parameters, and resource match counts. The clock has its own last 48 changes and latest entry per category, timed in milliseconds before collection.
+- **Exceptions:** Each process keeps the last 10 groups of caught exceptions with stack traces, cause chains and suppressed exceptions, omitting messages. Matching types at the same location share a counter. Long entries flag omissions or truncation. The app also saves the last uncaught Java exception it captured. Exit reasons depend on available system records. A stack trace from before a System UI crash may be unavailable.
+- **Retention and privacy:** Runtime events roll over in memory and disappear when the process ends. The app keeps only the latest report. **Clear** removes app records and asks System UI to clear module records. Exported files and system exit records remain intact. The app never uploads reports automatically or collects notification text, network names, IP addresses or device serial numbers for them.
 
 </details>
 
-## 调整布局与图标
+**How do I check for updates?**
 
-底部悬浮导航支持点按和拖动，在「布局」「图标」「预设」「关于」之间切换。滚动时，顶栏边缘会逐渐模糊。
+Go to **About → Check for updates**. For private releases, tap **About → Releases** and sign in to [GitHub](https://github.com/BeruCrypt02/iOS-Signal-Next/releases) with an account that has repository access. The app stores no GitHub credentials.
 
-「图标」首页保留「iOS 27 内置图标」开关。点按「时钟与图标」「状态栏返回」「左侧通知」「信号与网络」「电池与充电」或「手势导航」进入对应设置。点左上角返回或使用系统返回手势，即可回到原来的位置。
+Automatic checks can find only public, stable releases of iOS-Signal-Next. The app checks on cold start and the first time you return on a new day. Each new version prompts once.
 
-### 调整大小和位置
+## Local development
 
-| 想调整的地方 | 可以这样做 |
-| --- | --- |
-| 时钟靠边或字号太小 | 在「时钟自定义」中调整字号、字重和四边距。字号和边距范围为 0～30 dp，字重为 0～900，0 表示沿用系统原值。 |
-| 图标比例不协调 | 在「图标大小」中调整整体或单独调整信号、4G / 5G、Wi-Fi、电池，范围为 70%～130%。整体与单项比例相乘，电量和闪电跟随电池缩放。 |
-| 切换网络后间距不合适 | 在「图标间距」中分别调整信号到 Wi-Fi 或大号制式、两者到电池的距离。每段可调 −3～10 dp，步进 0.1 dp。 |
-| 右侧整排图标偏高或靠边 | 在「右侧图标边距」中调节上下左右四边，步进 0.1 dp。增加上边距向下移，增加右边距向左移。蓝牙、闹钟等状态图标和动态提示跟随信号、Wi-Fi、电池一起移动，图标内部间距保持不变。 |
+Open the project in Android Studio or use JDK 21 or later, Android SDK 37.2 and Build Tools 37.0.0. On Linux or macOS, run:
 
-建议先调大小，再调间距。拖动滑块可预览，点「应用」保存。「恢复默认」仅重置当前分组，仍需点「应用」。字号没有刷新时，完成其他调整后再重启一次系统界面。
+```bash
+./gradlew :app:assembleDebug :app:check
+```
 
-### 设置 4G / 5G
-
-1. 在「图标 → 信号与网络」开启「大号网络制式」。断开 Wi-Fi，使用移动数据查看当前制式。
-2. 打开「布局 → 图标大小 → 4G / 5G」，拖动滑块调整比例，再点「应用」。在「图标间距」中可以分别调整制式与信号、电池的距离。
-3. 如需 SF Pro 字形，在「图标 → 信号与网络」开启「4G / 5G 苹果字体」。默认跟随系统字体，开启后只影响大号制式。打开「自定义 4G / 5G 字重」后可在 100～900 之间调节，松手保存。
-
-### 信号与网络
-
-- **单卡与双卡**　可隐藏 4G、5G 小字和漫游 R，流量箭头单独控制。无卡或无服务时用四个浅色圆点表示，双卡两行独立显示。
-- **合并 VPN 标记**　把钥匙放在 Wi-Fi 图标右下角。开启后，断开 Wi-Fi 时不会显示 VPN 标记。
-
-### 电池与充电
-
-- **电池苹果字体**　在「图标 → 电池与充电」中单独开启。横向电池内的数字和电池外的百分比使用 SF Pro 等宽数字，充电时也生效。打开「自定义电量字重」可独立调节（100～900）。关闭自定义字重会恢复 400，再次开启时沿用上次的数值。两项字体和字重设置均不随布局预设改变。
-- **电池内显示闪电**　先在系统设置中选择横向电池，并将百分比设为电池内显示，再开启此选项。
-
-### 手势导航
-
-在系统设置中选择手势导航并显示底部横条，再打开「图标 → 手势导航 → 沉浸式横条」，重启系统界面后生效。默认关闭，无需增加 LSPosed 作用域。请先停用其他修改导航栏的模块。
-
-开启后可调节横条长度（40～200 dp）和距屏幕底部的间距（0～12 dp，步进 0.1 dp）。拖动时可预览，松手保存并更新横条，无需再次重启。「恢复默认」将长度和底部间距恢复为 92 dp 和 2.2 dp。横条高度保持 4 dp。
-
-模块将应用窗口的底部或侧边导航栏占位缩小到 1 个物理像素，横屏时隐藏手势导航栏背景。横条沿用系统的滑入、收起和回弹动画，模块仅调节上滑时的跟手幅度。全屏应用是否需要上滑两次回到桌面，取决于系统的防误触设置及其适用范围。应用自行留出的空白和输入法区域可能仍会保留。若底部按钮与横条重叠，可关闭开关并重启系统界面恢复。
-
-### 时钟与图标
-
-- **时钟后图标**　静音和振动可单独勾选。旧版勾选过「静音 / 振动」的用户升级后会同时选中两项。时钟后只显示一个图标，优先顺序为专注模式联动、勿扰、静音、振动、闹钟、耳机、NFC、蓝牙、自选图标、定位。未勾选的系统状态不参与排序。
-- **定位自动补位**　独立开关，默认开启。时钟旁有空位时，定位图标跟随时钟边距。若系统把定位图标放在时钟一侧，时钟旁已显示静音等图标时会隐藏左侧多余的定位图标。右侧原位和流体云遮挡时的可见性仍由系统控制。模块无需读取坐标。
-- **空闲时显示**　可选爱心、星星、个人、工作、睡眠、驾驶、游戏或飞机。选「关闭」可以把空位留给定位。首页预览会展示所选图案。
-- **专注模式联动**　根据 Android 已生效的就寝、驾驶自动规则，ColorOS 驾驶模式通知和游戏模式切换图标。默认关闭。普通定时勿扰不会触发睡眠图标。
-- **iOS 风格图标与动画**　定位箭头、静音铃铛和振动手机均为矢量图形，随时钟字号缩放。静音铃铛的斜杠两侧留空。勿扰、闹钟和耳机使用 [Apple《iPhone 使用手册》中的状态图标](https://support.apple.com/zh-cn/guide/iphone/iphef7bb57dc/ios)。颜色和透明度跟随时钟。图标切换时淡入淡出。样式和动画可以分别关闭。
-- **彩色时钟胶囊**　默认关闭。开启后优先显示录屏红色，其次是通话绿色、导航蓝色。ColorOS 系统录屏时跟随 recorder_status，暂停时保留红色，结束时恢复。通话和导航依据持续通知类别。应用未上报对应状态时可能无法识别。模块不读取通知正文。
-
-### 状态栏返回（实验功能）
-
-在「图标 → 状态栏返回」开启，默认关闭。比如从微信打开浏览器，再从网页打开淘宝，先点「◀ 浏览器」回到网页，再点「◀ 微信」回到聊天。下滑、长按和多指操作不会触发返回。
-
-- **应用间跳转**　开启后，能确认来源的跨应用主动跳转会显示返回提示。流体云代开链接时，以跳转前的应用为返回目标。ColorOS 来源回调不可用时，会结合新建任务、窗口启动和目标任务的页面变化判断。
-- **其他显示场景**　「跳转系统设置」和「点击通知跳转」默认开启，可分别关闭。点击通知栏或横幅中的通知打开其他应用后，轻点时钟左侧的名称即可回到原应用。
-- **连续返回**　仅在内存里保留最近 8 层。每次点击都会核对当前应用和目标任务，回到上一层后才显示下一个目标。回桌面、进入多任务、锁屏、切换用户或自动隐藏时清空返回链。原任务失效时不会跨过它返回或重新启动应用。
-
-- **返回左边距**　默认 0 dp，返回提示按屏幕左边缘定位，避开圆角和挖孔后保留少量空隙。可以额外向右调节 0～30 dp。提示优先使用时钟左侧的空位，放不下时，时钟只向右移动所需的距离。提示消失后恢复原时钟边距。
-- **外观与计时**　点按设置页的预览可以查看动画。可调整字号、字重、箭头大小、与时钟的最小间距、上下偏移、动画时长和自动隐藏时间。默认动画 280 ms，不限时。苹果字体覆盖拉丁字母和数字，中文沿用系统字体。空间不足时缩短名称、只留箭头或隐藏提示。
-- **应用规则**　在「应用黑名单」中勾选应用并保存，切入或离开这些应用时都不显示返回提示。列表显示当前用户可从桌面启动的应用，可按名称或包名搜索。旧版手填的名称会匹配到对应应用，保存后按包名生效。未匹配的规则会保留，可取消勾选移除。「应用简称」仍按每行一组填写，例如「哔哩哔哩=B站」，也支持包名。规则保存在本机，不随布局预设分享。
-- **排查返回提示**　复现后尽快到「关于 → 收集适配信息 → 立即收集」，在报告中查找「状态栏返回」。监听正常时可查看能否返回、提示位置、来源回调和上次判定。手动收集还会附上模块捕获的异常。返回功能不记录逐次应用切换历史，诊断中不列出黑名单和简称。
-- **适用范围**　只处理主屏幕上同一用户的独立全屏任务。两个应用共用一个任务、原任务已清除、分屏、跨用户或系统接口不匹配时不提供返回。原页面能否保留取决于应用与系统。只需现有「系统界面」作用域。模块按任务变化更新，不写入应用切换历史。
-
-### 左侧通知
-
-- **通知位置**　在「时钟自定义」中调整边距时，左侧通知图标和通知计数自动跟随。上、下边距改变垂直位置，左边距移动整组，右边距调整时钟与通知区的间隔。无需开启「通知图标跟随时钟大小」。
-- **隐藏左侧应用通知图标**　仅隐藏主状态栏的应用通知图标。下拉通知和时钟后图标保留，关闭后恢复原有大小设置。
-- **通知图标跟随时钟大小**　默认关闭，独立于时钟后图标。开启后可按时钟字号的 70%～130% 调整左侧应用通知图标，默认 100% 与原来的跟随大小一致。拖动滑块后松手保存，点加减按钮可微调 1%。关闭后保留上次比例，点「恢复默认」回到 100%。图案和颜色保持不变。
-
-## 机型预设
-
-在「预设」中挑选布局，点「应用」后可逐项勾选要应用的布局参数和显示设置，默认全选。确认后生效。每次应用前会自动备份当前布局，可在「我的」恢复最近 5 次备份。
-
-| 页面 | 可以做什么 |
-| --- | --- |
-| 推荐 | 查看管理员推荐的布局。作者更新后需要重新推荐。 |
-| 社区 | 优先查看同机型方案，按预览、使用次数和收藏数挑选。上传时可填写公开昵称，留空显示「匿名」。 |
-| 我的 | 保存当前布局、导入或分享 JSON、管理自己的发布。最多保留 30 个收藏和 30 个本地方案。 |
-
-预设包含时钟、图标大小、间距和边距共 19 项布局参数。本地保存或导入的完整预设还包含 25 项显示设置。社区会先协商服务端能力，支持时公开这些显示设置，旧服务则只上传布局参数。旧方案缺少的项目保留本机值，例如 4G / 5G 大小。实时状态也不会上传。
-
-保存或导入不会自动上传。公开分享前请核对方案名、昵称、机型、系统版本和显示密度。详见[预设分享说明与文件格式](presets/README.md)。
-
-## 常见问题
-
-**为什么预览里没有 4G / 5G？**
-
-确认已开启「大号网络制式」，并且正在使用移动数据。连接 Wi-Fi、系统无法识别制式，或流体云需要空间时，大号制式会隐藏。支持显示 4G、4G+、5G、5G+ 和 5GA，具体取决于系统上报的状态。
-
-**「本机状态」和「系统界面」有什么区别？**
-
-「系统界面」会同步顶栏状态和可见小图标。「本机状态」只显示 Android 允许应用获取的信息，双卡、网络制式、通知图标和电量可能与顶栏不同。预览仅在前台更新，不读取通知正文，不上传预览数据。未连接 LSPosed 时，「图标」页的修改仅供预览，不会保存。
-
-**为什么不能编辑以前上传的预设？**
-
-新版通过本次安装生成的随机凭据识别发布者，昵称留空也能在「我的 → 我的发布」中管理新投稿。清除应用数据、卸载或换机后会失去管理权限。旧版未绑定凭据的匿名投稿无法认领或自行编辑、删除，可联系管理员删除。
-
-**安装后图标没有变化怎么办？**
-
-检查 LSPosed 作用域、安全模式和「iOS 27 内置图标」开关。确认已重启系统界面后，进入「关于 → 收集适配信息 → 立即收集」查看连接和功能匹配情况。诊断报告保存在本机，不会自动上传。
-
-**为什么出现「运行保护」提示？**
-
-保护生效时，模块会尝试弹出提示。「布局」首页会显示暂停的功能、原因和重试入口。原有设置保留，建议先收集适配信息，再检查最近改动或冲突模块。重启系统界面后会重新判断。
-
-- **启动保护**　只检查本次开机后最近 20 秒的 SystemUI 主进程退出记录。连续 3 次被 Android 标记为 Java 崩溃、原生崩溃或无响应（ANR），本次启动就跳过界面修改，保留诊断。手动重启、系统回收和原因不明的退出会中断连续计数。系统记录缺失或读取超时会影响判断。该机制独立于 LSPosed 自身的安全模式。
-- **单项保护**　受保护的功能在同一处理位置 5 秒内出现 3 次同类异常时，暂停相应功能及必要的依赖项。接口未匹配和正常的图标切换不计入。
-- **布局保护**　同一控件的同一项布局修改持续至少 1.5 秒、累计至少 48 次，且相邻修改间隔不超过 100 毫秒时，暂停该项调整。普通重绘不计入，应用新布局会重置计数。
-
-**出现偶发问题时怎么收集？**
-
-出现后先别重启系统界面，尽快点「关于 → 收集适配信息 → 立即收集」，等扫描结束后点「导出诊断包 · ZIP」。反馈时附上出现时间和之前的操作。打开应用时的自动检查主要判断连接和功能匹配，画面异常时仍建议手动收集。
-
-- **诊断包**　包含收集时的报告 `report.txt`、导出时最近 5 次模块启动记录 `startup.txt` 和本模块发往 LSPosed 的启动日志副本 `lsposed.txt`。无需 Root，不附带系统界面 APK。「导出 TXT」和「复制」只提供报告正文。「完整适配包」还会附带系统界面 APK 和拆分包。
-- **启动记录**　系统界面取得应用上下文后向模块应用发送入口和初始化结果，记录保存在模块应用本机存储。若模块未加载、启动过早中断或系统限制投递，记录可能缺失。仅收到入口不代表一定发生了崩溃。升级后需重启系统界面才会产生新版记录。
-- **框架原始日志**　模块无法直接读取 LSPosed 的完整日志。如需排查加载失败或模块冲突，先在 LSPosed 导出日志，检查是否包含其他模块或个人信息，再点「另附 LSPosed 原始日志」选择 ZIP、LOG 或 TXT。所选文件仅在下一次导出 ZIP 时原样附加，超过 8 MiB 或读取失败会提示并跳过。清除本地报告也会清除启动记录和日志副本，不影响框架原件。
-
-- 应用和系统界面各保留最近 160 条运行变化，覆盖设置、信号与切网、Wi-Fi 和 VPN、充电、图标与时钟、预览、预设和更新检查。时间使用本机时间。无线等级采样中，-1 表示未知，-2 表示无卡或无服务。
-- 「显示变化」单独保留最近 20 条时钟与定位记录、20 条网络与制式来源记录和 64 条大号制式记录。定位记录包含时钟后图标、原生图标的屏幕位置和裁剪状态，不读取地理位置。排查大号制式闪现时，可按时间和控件编号对照网络回调、预绘制条件、宽度和跳过原因。「已提交」表示模块已调用画布绘制，最终画面仍可能受到系统动画、父容器或其他模块影响。
-- 仅用流量时大号制式消失，可先看「网络复查」里的默认网络、是否同时检测到 Wi-Fi 和采样时间，再查同一控件有没有「同行有Wi-Fi」「Wi-Fi占位」「宽度不足」等记录。默认网络只反映系统界面进程采样时的情况。「大号制式最近记录」列出每个控件最后一次预绘制和绘制记录及连续次数。系统可能复用已绘制的画面，未收到新绘制回调也不能单独证明图标消失。
-- 报告包括状态栏控件的测量尺寸、位置、边距、可见性、透明度和缩放，另列制式和电量的字体加载状态、上次绘制或当前画笔参数，以及资源命中次数。时钟单独保留最近 48 条变化及各类最后一次记录，时间表示距采集时刻的毫秒数。
-- 每个进程保留最近 10 组捕获异常，记录调用栈、原因链和附带异常，省略异常消息。同一位置的同类异常合并计数，长记录会标记截断或省略。应用另存最近一次捕获的未处理 Java 异常。进程退出原因取自系统可用记录，无法保证取得系统界面崩溃前的堆栈。
-- 运行事件在进程内存中滚动保存，进程结束后清空。报告仅保留最近一份。点「清除」会清除应用记录并请求系统界面清空模块记录，已导出的文件和系统维护的退出记录不受影响。报告不自动上传，不采集通知正文、网络名称、IP 或设备序列号。
-
-**如何检查更新？**
-
-应用每次冷启动都会检查 GitHub 正式版，即使当天已检查过。若进程一直存活，跨天后首次回到主界面时会再检查一次，当天反复切回前台不会重复请求。每个新版本只自动提醒一次，可点按首页提醒查看更新日志和下载，也可以在「关于 → 检测更新」手动检查。
-
-## 本地开发
-
-使用 Android Studio 打开项目，或在已配置 JDK 21 及以上版本、Android SDK 37.2 和 Build Tools 37.0.0 的环境中运行以下命令。
+On Windows, use PowerShell:
 
 ```powershell
 .\gradlew.bat "-Pandroid.overridePathCheck=true" :app:assembleDebug :app:check
 ```
 
-macOS 和 Linux 使用 `./gradlew :app:assembleDebug :app:check`。调试包位于 `app/build/outputs/apk/debug/app-debug.apk`。使用 `:app:assembleRelease` 构建未签名正式包，再用自己的密钥签名。
+`:app:check` runs the status bar, preset and release tests, lint and the debug APK resource checks. Find the debug APK at `app/build/outputs/apk/debug/app-debug.apk`. Use `:app:assembleRelease` to build an unsigned release APK, then sign your local build with your own key.
 
-可传入 `-PsystemUiApk=<路径>` 校验 SystemUI 资源名称，或使用 `-PstyleReferenceApk=<路径>` 比对参考覆盖层 APK。无卡和双卡主卡无服务的图标与旧版参考包存在预期差异。
+Pass `-PsystemUiApk=<path>` to check System UI resource names or `-PstyleReferenceApk=<path>` to compare against a reference overlay APK. Expect differences from older references for the no-SIM icon and for dual SIM when the primary SIM has no service.
 
-### 用标签发布正式版
+### Publishing a tagged release
 
-[发布工作流](.github/workflows/release.yml) 在推送正式版标签时构建 APK。请先在仓库的 **Settings → Secrets and variables → Actions** 添加以下 Repository secrets。仅使用原发布密钥，密钥库和密码都不要提交到 Git。
+The [release workflow](.github/workflows/release.yml) builds the APK when you push a release tag and verifies its signing certificate. Use the same private key for each update. Keep the keystore and passwords out of Git. Configure these repository secrets under **Settings → Secrets and variables → Actions**:
 
-| Secret | 内容 |
+| Secret | Value |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | 原发布密钥库（如 `.p12`）的单行 Base64 内容 |
-| `ANDROID_STORE_PASSWORD` | 密钥库密码 |
-| `ANDROID_KEY_ALIAS` | 密钥库中有多个私钥时填写发布密钥别名 |
-| `ANDROID_KEY_PASSWORD` | 私钥密码与密钥库密码不同时填写 |
+| `ANDROID_KEYSTORE_BASE64` | Release keystore (e.g. `.p12`) encoded as one line of Base64 |
+| `ANDROID_STORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Release key alias if the keystore holds multiple private keys |
+| `ANDROID_KEY_PASSWORD` | Private key password if different from the keystore password |
 
-在 `app/build.gradle.kts` 中递增 `versionCode`，更新 `versionName` 并提交。推送包含工作流和版本变更的提交后，给该提交打标签。例如 `versionName` 为 `5.0.29` 时运行以下命令。
+Increment `versionCode` and update `versionName` in `app/build.gradle.kts`. Commit and push the version and workflow changes, then tag that commit. The tag must match the APK version. For example, for `0.1.1`:
 
 ```bash
-git tag v5.0.29
-git push origin v5.0.29
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
-标签必须与 APK 版本一致。工作流会核对 v5.0.28 的签名证书，验证通过后将签名 APK 和 `CHANGELOG.md` 保存到 Actions，并创建带 APK 的 GitHub Release。
+After verifying the signing certificate, the workflow saves the signed APK and `CHANGELOG.md` as Actions artifacts and attaches the APK to a GitHub release in this private repository.
 
-如需自定义更新日志，可用 `git tag -a` 创建附注标签，在标题后空一行写 Markdown 正文。没有正文时，工作流自动列出上一个版本标签以来的非合并提交标题。应用内更新直接读取 Release 正文。
+For custom release notes, use `git tag -a` and put a blank line between the title and the Markdown body. Without a body, the workflow lists non-merge commit titles since the previous release tag.
 
-## 致谢
+## Source and licenses
 
-- 液态玻璃导航、按钮、开关、滑块与滚动边缘效果基于 [Kyant0 / AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) 及其示例，遵循 [Apache 2.0 许可](app/src/main/assets/licenses/AndroidLiquidGlass.txt)。
-- 时钟设置参考 [OShin](https://github.com/suqi8/OShin)，应用内更新日志使用 [Markwon](https://github.com/noties/Markwon) 渲染。
+- Source base: [AieXile/iOS-Signal v5.0.42](https://github.com/AieXile/iOS-Signal/tree/v5.0.42). Check permissions for the original code, fonts and artwork before redistributing a build.
+- The Liquid Glass navigation, buttons, switches, sliders and scroll-edge effects build on [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) and its examples under the [Apache 2.0 license](app/src/main/assets/licenses/AndroidLiquidGlass.txt).
+- [OShin](https://github.com/suqi8/OShin) inspired the clock settings. [Markwon](https://github.com/noties/Markwon) renders the in-app release notes.

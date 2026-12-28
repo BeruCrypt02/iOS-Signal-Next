@@ -101,7 +101,12 @@ class CheckStyle {
         var strings = all.keySet().stream().filter(name -> name.startsWith("string/oplus_status_bar_wifi_")).toList();
         require(drawables.size() == 74 && dimensions.size() == 11 && strings.size() == 4
                 && !drawables.contains("drawable/stat_charge_wireless_reverse"), "Unexpected status bar resource set");
-        require("\"iOS 27 状态栏\"".equals(all.get("string/title")), "Unexpected app title");
+        require("\"iOS-Signal-Next\"".equals(all.get("string/title")), "Unexpected app title");
+        require("\"BeruCrypt02\"".equals(all.get("string/edition_author")), "Unexpected credits");
+        require(all.containsKey("string/winter_theme") && all.containsKey("string/snow_label"), "Missing winter settings");
+        require(all.containsKey("drawable/launcher_signal") && all.containsKey("drawable/launcher_mono"), "Missing launcher artwork");
+        String manifest=dump(aapt2,"dump","badging",apk);
+        require(manifest.contains("package: name='io.github.berucrypt02.iossignalnext'"),"Incorrect package name");
 
         for (var name : new String[]{"stat_signal_signal_null_lte", "stat_signal_lte_signal_stacked_primary_noservice"}) {
             String xml = xmlTree(aapt2, apk, all.get("drawable/" + name));
@@ -142,6 +147,9 @@ class CheckStyle {
             }
             for (String name : new String[]{"java_init.list", "module.prop", "scope.list"}) {
                 require(app.getEntry("META-INF/xposed/" + name) != null, "Missing LSPosed metadata: " + name);
+            }
+            try (var in=app.getInputStream(app.getEntry("META-INF/xposed/java_init.list"))) {
+                require(new String(in.readAllBytes(),StandardCharsets.UTF_8).trim().equals("io.github.berucrypt02.iossignalnext.Main"),"Incorrect module entry point");
             }
         }
         var style = Pattern.compile("drawable/stat_.*|" + STATUS_DIMEN + "|string/oplus_status_bar_wifi_.*");

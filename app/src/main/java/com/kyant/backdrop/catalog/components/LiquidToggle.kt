@@ -52,15 +52,12 @@ fun LiquidToggle(
     backdrop: Backdrop,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    monochrome: Boolean = false
+    monochrome: Boolean,
+    accentColor: Color
 ) {
     val currentSelected by androidx.compose.runtime.rememberUpdatedState(selected)
     val currentSelect by androidx.compose.runtime.rememberUpdatedState(onSelect)
     val isLightTheme = !isSystemInDarkTheme()
-    val accentColor =
-        if (monochrome) { if (isLightTheme) Color(0xFF161616) else Color(0xFFF5F5F5) }
-        else if (isLightTheme) Color(0xFF087BFF)
-        else Color(0xFF339BFF)
     val trackColor =
         if (monochrome) { if (isLightTheme) Color(0xFFDCDCDC) else Color(0xFF565656) }
         else if (isLightTheme) Color(0xFF787878).copy(0.2f)
@@ -205,7 +202,7 @@ fun LiquidToggle(
                     },
                     onDrawSurface = {
                         val progress = dampedDragAnimation.pressProgress
-                        val thumb = if (monochrome && !isLightTheme) Color.Black else Color.White
+                        val thumb = if (!isLightTheme && fraction > .5f) Color.Black else Color.White
                         drawRect(thumb.copy(alpha = 1f - progress))
                     }
                 )

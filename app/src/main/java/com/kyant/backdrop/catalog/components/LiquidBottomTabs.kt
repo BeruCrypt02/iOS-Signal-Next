@@ -64,18 +64,15 @@ fun LiquidBottomTabs(
     onTabSelected: suspend (index: Int) -> Unit,
     backdrop: Backdrop,
     tabsCount: Int,
-    monochrome: Boolean = false,
+    monochrome: Boolean,
+    accentColor: Color,
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit
 ) {
     val isLightTheme = !isSystemInDarkTheme()
-    val accentColor =
-        if (monochrome) { if (isLightTheme) Color.Black else Color.White }
-        else if (isLightTheme) Color(0xFF0088FF)
-        else Color(0xFF0091FF)
     val containerColor =
-        if (isLightTheme) Color(0xFFFAFAFA).copy(0.4f)
-        else Color(0xFF121212).copy(0.4f)
+        if (isLightTheme) Color(0xFFFDFEFF).copy(.62f)
+        else Color(0xFF11141C).copy(.68f)
 
     val tabsBackdrop = rememberLayerBackdrop()
 
@@ -188,8 +185,8 @@ fun LiquidBottomTabs(
                     shape = { Capsule() },
                     effects = {
                         vibrancy()
-                        blur(8f.dp.toPx())
-                        lens(19f.dp.toPx(), 19f.dp.toPx())
+                        blur(14.dp.toPx())
+                        lens(16.dp.toPx(), 22.dp.toPx(), depthEffect = true, chromaticAberration = !monochrome)
                     },
                     layerBlock = {
                         val progress = dampedDragAnimation.pressProgress
@@ -234,7 +231,7 @@ fun LiquidBottomTabs(
                         },
                         highlight = {
                             val progress = dampedDragAnimation.pressProgress
-                            Highlight.Default.copy(alpha = progress)
+                            Highlight.Default.copy(alpha = .35f + .65f * progress)
                         },
                         onDrawSurface = { drawRect(containerColor) }
                     )
@@ -271,7 +268,7 @@ fun LiquidBottomTabs(
                     },
                     highlight = {
                         val progress = dampedDragAnimation.pressProgress
-                        Highlight.Default.copy(alpha = progress)
+                        Highlight.Default.copy(alpha = .55f + .45f * progress)
                     },
                     shadow = {
                         val progress = dampedDragAnimation.pressProgress
@@ -294,8 +291,7 @@ fun LiquidBottomTabs(
                     onDrawSurface = {
                         val progress = dampedDragAnimation.pressProgress
                         drawRect(
-                            if (isLightTheme) Color.Black.copy(0.1f)
-                            else Color.White.copy(0.1f),
+                            accentColor.copy(if (isLightTheme) .12f else .17f),
                             alpha = 1f - progress
                         )
                         drawRect(Color.Black.copy(alpha = 0.03f * progress))

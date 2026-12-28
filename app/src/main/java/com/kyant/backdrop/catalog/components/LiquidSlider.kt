@@ -55,16 +55,13 @@ fun LiquidSlider(
     backdrop: Backdrop,
     modifier: Modifier = Modifier,
     onFinished: () -> Unit = {},
-    monochrome: Boolean = false
+    monochrome: Boolean,
+    accentColor: Color
 ) {
     val currentValue by androidx.compose.runtime.rememberUpdatedState(value)
     val change by androidx.compose.runtime.rememberUpdatedState(onValueChange)
     val finish by androidx.compose.runtime.rememberUpdatedState(onFinished)
     val isLightTheme = !isSystemInDarkTheme()
-    val accentColor =
-        if (monochrome) { if (isLightTheme) Color(0xFF161616) else Color(0xFFF5F5F5) }
-        else if (isLightTheme) Color(0xFF0088FF)
-        else Color(0xFF0091FF)
     val trackColor =
         if (monochrome) { if (isLightTheme) Color(0xFFDCDCDC) else Color(0xFF565656) }
         else if (isLightTheme) Color(0xFF787878).copy(0.2f)
@@ -125,7 +122,7 @@ fun LiquidSlider(
                             finish()
                         }
                     }
-                    .height(6f.dp)
+                    .height(8.dp)
                     .fillMaxWidth()
             )
 
@@ -133,7 +130,7 @@ fun LiquidSlider(
                 Modifier
                     .clip(Capsule())
                     .background(accentColor)
-                    .height(6f.dp)
+                    .height(8.dp)
                     .layout { measurable, constraints ->
                         val placeable = measurable.measure(constraints)
                         val width = (constraints.maxWidth * dampedDragAnimation.progress).fastRoundToInt()

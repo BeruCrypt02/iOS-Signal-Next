@@ -19,19 +19,19 @@ android {
         buildConfig = true
         compose = true
     }
-    namespace = "io.github.aiexile.iossignal"
+    namespace = "io.github.berucrypt02.iossignalnext"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "io.github.aiexile.iossignal"
+        applicationId = "io.github.berucrypt02.iossignalnext"
         minSdk = 33
         targetSdk = 37
         buildConfigField("String", "PRESET_ENDPOINT", "\"$presetEndpoint\"")
-        versionCode = 92
-        versionName = "5.0.42"
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
     compileOptions {
@@ -44,9 +44,12 @@ android {
     }
 
     packaging.jniLibs.useLegacyPackaging = false
+    sourceSets.getByName("test").java.srcDir("../tests")
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.foundation:foundation:1.13.0")
     implementation("top.yukonga.miuix.kmp:miuix-nav:0.9.5-rc06")
@@ -56,6 +59,15 @@ dependencies {
     implementation("io.github.libxposed:service:102.0.0")
     implementation("io.noties.markwon:core:4.6.2")
     implementation("io.noties.markwon:ext-strikethrough:4.6.2")
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    if (name.contains("UnitTest")) exclude("CheckStyle.java")
+}
+
+tasks.withType<Test>().configureEach {
+    workingDir = rootProject.projectDir
+    inputs.file(rootProject.file("presets/index.json"))
 }
 
 val systemUi = providers.gradleProperty("systemUiApk")

@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="36" android:startY="10" android:endX="78" android:endY="99"
+                android:startColor="#0F397F" android:centerColor="#145BE7" android:endColor="#171451"/>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0H108V108H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="26" android:centerY="14" android:gradientRadius="56"
+                android:startColor="#9BFFF5" android:centerColor="#B413C9F8" android:endColor="#0000B5EF"/>
+        </aapt:attr>
+    </path>
+    <path android:strokeColor="#609DEFFF" android:strokeWidth="0.65"
+        android:pathData="M-2,54C21,54 44,52 63,24C78,3 91,1 110,3V-2H-2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="32" android:startY="17" android:endX="47" android:endY="44"
+                android:startColor="#0098FFFA" android:endColor="#6911F9E0"/>
+        </aapt:attr>
+    </path>
+    <path android:strokeWidth="0.7" android:strokeColor="#888EBAFF"
+        android:pathData="M-4,84C26,64 47,94 83,54Q98,37 112,39V110H-4Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="40" android:startY="42" android:endX="70" android:endY="97"
+                android:startColor="#44BCD5FF" android:centerColor="#795FF5" android:endColor="#2F36AE"/>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#424EC8FF" android:strokeColor="#608AD9FF" android:strokeWidth="0.8"
+        android:pathData="M-4,102C17,55 67,105 112,39V112H-4Z"/>
+    <path android:fillColor="#CCFFFFFF" android:pathData="M55,28L56,31L59,32L56,33L55,36L54,33L51,32L54,31ZM27,47a1,1 0,1 0,2 0a1,1 0,1 0,-2 0M47,49a1.1,1.1 0,1 0,2.2 0a1.1,1.1 0,1 0,-2.2 0"/>
+</vector>

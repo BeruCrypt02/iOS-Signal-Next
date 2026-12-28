@@ -1,8 +1,5 @@
 pluginManagement {
     repositories {
-        maven("https://maven.aliyun.com/repository/google") {
-            content { includeGroupByRegex("com\\.android.*|androidx.*|com\\.google.*") }
-        }
         google {
             content { includeGroupByRegex("com\\.android.*|androidx.*|com\\.google.*") }
         }
@@ -14,11 +11,6 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven("https://maven.aliyun.com/repository/google") {
-            content {
-                includeGroupByRegex("com\\.android.*|androidx.*|com\\.google.*")
-            }
-        }
         google {
             content {
                 includeGroupByRegex("com\\.android.*|androidx.*|com\\.google.*")
@@ -28,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "iOS-Signal"
+rootProject.name = "iOS-Signal-Next"
 include(":app")

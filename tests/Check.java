@@ -1,9 +1,9 @@
-package io.github.aiexile.iossignal;
+package io.github.berucrypt02.iossignalnext;
 
 import java.util.*;
 import java.util.zip.*;
 import java.io.*;
-import static io.github.aiexile.iossignal.Tuning.Option.*;
+import static io.github.berucrypt02.iossignalnext.Tuning.Option.*;
 
 public class Check {
     public int getIcon(){return 1;}
@@ -173,6 +173,11 @@ public class Check {
         System.out.println("Inline charge rebind, cached frames, replacement and fallback passed");
     }
     private static void clockIcons(){
+        var snow=Protocol.Symbol.custom("SNOWFLAKE");
+        if(!snow.title.equals("Snowflake")||Protocol.Symbol.custom("BELL")!=Protocol.Symbol.NONE
+                ||Protocol.ClockSlot.choose(0,Protocol.Symbol.NONE,snow)!=snow
+                ||Protocol.ClockSlot.choose(2,Protocol.Symbol.NONE,snow)!=Protocol.Symbol.BELL)
+            throw new AssertionError("Winter idle icon must yield to the silent indicator");
         if(Protocol.badgeOverlap(28,220,220,600,0)||!Protocol.badgeOverlap(28,220,219,600,0)
                 ||!Protocol.badgeOverlap(28,220,223,600,4)||Protocol.badgeOverlap(28,220,224,600,4)
                 ||Protocol.badgeOverlap(28,220,0,28,4)||Protocol.badgeOverlap(28,220,150,150,4))
@@ -283,6 +288,15 @@ public class Check {
     }
     private static void moduleDiagnostics()throws Exception{
         ModuleLog log=new ModuleLog();
+        Tuning layout=new Tuning();
+        layout.read(o->o.max);
+        ModuleLog.clear();
+        layout.logLayout();
+        layout.set(ICON_RIGHT,290);
+        layout.logLayout();
+        if(!ModuleLog.report().contains("Icon right margin 29.0 dp")||ModuleLog.report().contains("[truncated]"))
+            throw new AssertionError("Lost the last setting in a fully customized layout");
+        ModuleLog.clear();
         log.record(1,"网络","cell");
         log.record(2,"电池","charging");
         log.record(3,"网络","cell");
@@ -297,13 +311,13 @@ public class Check {
         for(int i=0;i<100;i++)log.failure(10+i,"test",outer);
         report=log.snapshot();
         if(report.contains("PRIVATE")||!report.contains("Caused by: java.lang.IllegalStateException")
-            ||!report.contains("Suppressed: java.lang.SecurityException")||!report.contains("循环引用")
+            ||!report.contains("Suppressed: java.lang.SecurityException")||!report.contains("Circular reference")
             ||!report.contains("×100")||!report.contains("Check.moduleDiagnostics"))throw new AssertionError(report);
         StackTraceElement[] frames=new StackTraceElement[1200];
         Arrays.fill(frames,new StackTraceElement("Demo","method","Demo.java",12));
         Exception big=new Exception("PRIVATE");
         big.setStackTrace(frames);
-        if(!ModuleLog.trace(big).contains("已截断")||ModuleLog.trace(big).length()>ModuleLog.TRACE)
+        if(!ModuleLog.trace(big).contains("\n[truncated]")||ModuleLog.trace(big).length()>ModuleLog.TRACE)
             throw new AssertionError("stack limit");
         for(int i=0;i<20;i++)log.failure(i,"stage"+i,big);
         Thread[] writers=new Thread[4];
@@ -317,7 +331,7 @@ public class Check {
         for(Thread t:writers)t.join();
         report=log.snapshot();
         if(report.lines().filter(s->s.contains("worker")).count()!=ModuleLog.EVENTS
-            ||!report.contains("stage19")||report.contains("stage0 ·")||!report.contains("堆栈已省略")
+            ||!report.contains("stage19")||report.contains("stage0 ·")||!report.contains("stack trace omitted")
             ||report.length()+30000>Protocol.MODULE_LIMIT)throw new AssertionError("diagnostic budgets "+report.length());
         log.reset();
         if(log.snapshot().contains("stage")||log.snapshot().contains("worker"))throw new AssertionError("clear");
@@ -339,25 +353,25 @@ public class Check {
         var format=new java.text.SimpleDateFormat("HH:mm:ss.SSS",Locale.ROOT);
         var latest=new StringBuilder();
         pre.appendLatest(latest,format);
-        if(!latest.toString().contains("可用=59 预留=58 连续=5001"))throw new AssertionError(latest);
+        if(!latest.toString().contains("available=59 reserved=58 consecutive=5001"))throw new AssertionError(latest);
         if(pre.record("内容隐藏","5G",58,0,58))draw.reset();
         if(pre.record("就绪","5G",58,0,58))draw.reset();
         draw.appendLatest(latest,format);
-        if(!latest.toString().contains("之后尚无绘制记录"))throw new AssertionError(latest);
+        if(!latest.toString().contains("no draw recorded since"))throw new AssertionError(latest);
         if(!draw.record("已提交","5G",55,49,58))throw new AssertionError("missed resume");
         latest.setLength(0);
         draw.appendLatest(latest,format);
-        if(latest.toString().contains("尚无")||!latest.toString().endsWith("连续=1"))throw new AssertionError(latest);
+        if(latest.toString().contains("no draw recorded")||!latest.toString().endsWith("consecutive=1"))throw new AssertionError(latest);
         draw.record("宽度不足","5G",36,49,58);
         draw.record("已提交","5G",55,49,58);
         draw.record("已提交","4G",55,49,58);
         String report=DisplayHistory.report();
-        if(!report.contains("大号制式 · 8 条")||!report.contains("宽度不足 可用=36 需要=49")||
+        if(!report.contains("Large network type label · 8 recorded")||!report.contains("宽度不足 available=36 required=49")||
             report.lastIndexOf("5G 已提交")<report.indexOf("宽度不足")||!report.contains("4G 已提交"))
             throw new AssertionError(report);
         for(int i=0;i<100;i++)DisplayHistory.labels.add("row"+i+" "+"x".repeat(300));
         report=DisplayHistory.report();
-        if(!report.contains("时钟后=静音")||!report.contains("移动数据=true")||!report.contains("大号制式 · 64 条，已覆盖 44 条")
+        if(!report.contains("时钟后=静音")||!report.contains("移动数据=true")||!report.contains("Large network type label · 64 recorded, 44 overwritten")
             ||!report.contains("row99 ")||!report.contains("row36 ")||report.contains("row35 "))throw new AssertionError("independent histories");
         for(int i=0;i<25;i++){
             DisplayHistory.location.add("L".repeat(520));
@@ -368,7 +382,7 @@ public class Check {
         DisplayHistory.clear();
         latest.setLength(0);
         draw.appendLatest(latest,format);
-        if(!latest.toString().endsWith("暂无记录"))throw new AssertionError(latest);
+        if(!latest.toString().endsWith("no records"))throw new AssertionError(latest);
         if(DisplayHistory.report().contains("row99 ")||!draw.record("已提交","4G",55,49,58))
             throw new AssertionError("clear did not reset state");
         DisplayHistory.clear();
@@ -386,14 +400,14 @@ public class Check {
             throw new AssertionError(events);
         for(int i=0;i<ClockHistory.LIMIT;i++)h.add(60+i,ClockHistory.Source.AREA,i+"x".repeat(500));
         events=h.report(500);
-        if(!events.contains("已淘汰 3")||!events.contains("上次 MODEL")||!events.contains("上次 VIEW")
+        if(!events.contains("dropped: 3")||!events.contains("Last MODEL")||!events.contains("Last VIEW")
             ||events.contains("x".repeat(221))||events.length()+8000>Protocol.CLOCK_LIMIT)throw new AssertionError("history bound");
         ClockHistory simultaneous=new ClockHistory();
         simultaneous.add(10,ClockHistory.Source.MODEL,"decision");
         for(int i=0;i<ClockHistory.LIMIT;i++)simultaneous.add(10,ClockHistory.Source.AREA,"area"+i);
-        if(!simultaneous.report(20).contains("上次 MODEL"))throw new AssertionError("same timestamp eviction");
-        String limit=Protocol.bounded("a".repeat(13)+"😀"+"x".repeat(100),20);
-        if(limit.length()>20||!limit.endsWith("（已截断）")||limit.contains("\ud83d")||
+        if(!simultaneous.report(20).contains("Last MODEL"))throw new AssertionError("same timestamp eviction");
+        String limit=Protocol.bounded("a".repeat(7)+"😀"+"x".repeat(100),20);
+        if(limit.length()>20||!limit.endsWith("\n[truncated]")||limit.contains("\ud83d")||
             !Protocol.bounded("ok",20).equals("ok"))throw new AssertionError("diagnostic truncation");
         System.out.println("Clock history ordering, deduplication, eviction and response limits passed");
     }
@@ -452,11 +466,11 @@ public class Check {
         Protection.alert=alerts::add;
         Protection.Feature.LOCATION.pause("持续重复调整布局");
         Protection.Feature.LOCATION.pause("重复通知");
-        if(alerts.size()!=1||!Protection.notice().contains("左侧定位适配")||!Protection.notice().contains("持续重复调整布局")
+        if(alerts.size()!=1||!Protection.notice().contains("Left-side location icon")||!Protection.notice().contains("持续重复调整布局")
                 ||Protection.Feature.CLOCK.paused()||Protection.Feature.BATTERY.paused())
             throw new AssertionError("feature isolation or notice");
         Protection.Feature.ICONS.pause("图标容器布局");
-        if(alerts.size()!=2||!alerts.get(1).contains("图标大小与间距")||!alerts.get(1).contains("左侧定位适配"))
+        if(alerts.size()!=2||!alerts.get(1).contains("Icon size and spacing")||!alerts.get(1).contains("Left-side location icon"))
             throw new AssertionError("multiple paused features");
         Protection.alert=null;
         System.out.println("Startup fault streaks, manual restarts, isolated failures, notices and layout loop limits passed");
@@ -488,31 +502,31 @@ public class Check {
             !history.equals(new StartupLog(7,7,entry,true,0,"",false).merge(history))||
             StartupLog.parse(finished.encode()+"\nother")!=null||StartupLog.parse("a".repeat(4096))!=null)
             throw new AssertionError("invalid or reordered events");
-        var logs=archive(history,List.of(),null,"已导出诊断包");
+        var logs=archive(history,List.of(),null,"Exported diagnostic ZIP");
         if(logs.size()!=3||!new String(logs.get("lsposed.txt"),java.nio.charset.StandardCharsets.UTF_8).contains("Ready · 跳过 测试")
-            ||!new String(logs.get("startup.txt"),java.nio.charset.StandardCharsets.UTF_8).contains("未收到完成记录"))
+            ||!new String(logs.get("startup.txt"),java.nio.charset.StandardCharsets.UTF_8).contains("No completion record received"))
             throw new AssertionError("diagnostic ZIP");
         String unsent=new StartupLog(8,8,entry,false,10,"初始化异常",false).merge("");
         if(StartupLog.render(unsent,true).contains("初始化异常")||!StartupLog.render(unsent,false).contains("初始化异常")
-            ||!StartupLog.render("",true).contains("暂无启动记录"))throw new AssertionError("missing framework logs");
+            ||!StartupLog.render("",true).contains("No startup records"))throw new AssertionError("missing framework logs");
         byte[] raw="raw log".getBytes(java.nio.charset.StandardCharsets.UTF_8);
         File fixture=File.createTempFile("diagnostics-test-",".apk");
         fixture.deleteOnExit();
         byte[] apk={10,20,30};
         java.nio.file.Files.write(fixture.toPath(),apk);
-        var full=archive("",List.of(fixture.getPath(),fixture.getPath()),()->new ByteArrayInputStream(raw),"已附原始日志");
+        var full=archive("",List.of(fixture.getPath(),fixture.getPath()),()->new ByteArrayInputStream(raw),"Original log attached");
         if(full.size()!=6||!Arrays.equals(apk,full.get("SystemUI.apk"))||!Arrays.equals(apk,full.get("SystemUI-split-1.apk"))
             ||!Arrays.equals(raw,full.get("lsposed-original.log")))throw new AssertionError("full ZIP");
         byte[] packed={80,75,3,4,1,2};
-        if(!Arrays.equals(packed,archive("",List.of(),()->new ByteArrayInputStream(packed),"已附原始日志").get("lsposed-original.zip")))
+        if(!Arrays.equals(packed,archive("",List.of(),()->new ByteArrayInputStream(packed),"Original log attached").get("lsposed-original.zip")))
             throw new AssertionError("nested log ZIP");
-        var limit=archive("",List.of(),()->new ByteArrayInputStream(new byte[DiagnosticArchive.MAX_ATTACHMENT]),"已附原始日志");
+        var limit=archive("",List.of(),()->new ByteArrayInputStream(new byte[DiagnosticArchive.MAX_ATTACHMENT]),"Original log attached");
         if(limit.get("lsposed-original.log").length!=DiagnosticArchive.MAX_ATTACHMENT)throw new AssertionError("size limit");
         for(DiagnosticArchive.Attachment bad:List.<DiagnosticArchive.Attachment>of(
             ()->{throw new SecurityException();},InputStream::nullInputStream,
             ()->new InputStream(){public int read()throws IOException{throw new IOException();}},
             ()->new ByteArrayInputStream(new byte[DiagnosticArchive.MAX_ATTACHMENT+1]))){
-            if(archive(history,List.of(),bad,"已跳过").size()!=3)throw new AssertionError("partial log attached");
+            if(archive(history,List.of(),bad,"Skipped original log").size()!=3)throw new AssertionError("partial log attached");
         }
         System.out.println("Startup retention, log mirrors, both ZIP formats and attachment fallback passed");
     }

@@ -1,4 +1,4 @@
-package io.github.aiexile.iossignal;
+package io.github.berucrypt02.iossignalnext;
 
 import java.nio.file.*;
 import java.time.LocalDate;
@@ -26,7 +26,8 @@ public class CheckReleases {
         check(!checks.start(false,tomorrow),"once on day without cold start");
         check(checks.start(true,tomorrow)&&checks.finish(),"manual remains available");
         System.out.println("Cold starts, warm resumes, day rollover and manual checks passed");
-        String web="https://github.com/AieXile/iOS-Signal/releases/";
+        String web="https://github.com/BeruCrypt02/iOS-Signal-Next/releases/";
+        check(Releases.cachedUpdate("https://github.com/AieXile/iOS-Signal/releases/tag/v5.0.42","0.1.0","")==null,"ignore previous project releases");
         JSONObject data=new JSONObject().put("tag_name","v4.10");
         Releases release=Releases.parse(200,data.toString());
         check(release.newerThan("4.9.9")&&!release.newerThan("4.10.0")&&!release.newerThan("5.0"),"numeric comparison");
@@ -49,7 +50,7 @@ public class CheckReleases {
         check(Releases.cachedUpdate(release.url,"5.0",notes)==null,"hide older release");
         check(Releases.cachedUpdate("https://example.org/tag/v6","4.9","")==null,"invalid cache host");
         check(Releases.cachedUpdate(web+"tag/v6-beta","4.9","")==null,"invalid cached tag");
-        String file="iOS-27-StatusBar-4.10.apk",url=web+"download/v4.10/"+file;
+        String file="iOS-Signal-Next-v4.10.apk",url=web+"download/v4.10/"+file;
         JSONObject asset=new JSONObject().put("name",file).put("state","uploaded").put("browser_download_url",url);
         JSONArray assets=new JSONArray().put(asset);
         data.put("assets",assets);
