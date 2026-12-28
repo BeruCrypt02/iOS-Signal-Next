@@ -46,9 +46,10 @@ internal class LiveStatus(private val panel: Panel) {
             publish()
         }
     }
+    @Suppress("DEPRECATION")
     private fun publish() {
         if (SystemClock.elapsedRealtime()-received > 4000) remote = null
-        state = Bundle(local).apply {
+        val next = Bundle(local).apply {
             putString("time",DateFormat.getTimeFormat(panel).format(java.util.Date()))
             remote?.let {
                 if (it.containsKey("level0") || it.getBoolean("flight")) {
@@ -58,6 +59,9 @@ internal class LiveStatus(private val panel: Panel) {
                 putAll(it)
             }
         }
+        if (remote == null && !state.containsKey(SESSION) && next.size() == state.size() &&
+            next.keySet().all { next[it] == state[it] }) return
+        state = next
     }
     private fun subscribe(next: String) {
         runCatching {

@@ -75,6 +75,11 @@ public class Check {
     private static void tuning(){
         Tuning t=new Tuning();
         if(t.customClock()||t.customIcons()||t.labelInset(3.5f)!=0||t.scale(SIGNAL)!=1)throw new AssertionError("default layout");
+        Tuning draft=t.withValue(SIZE,142).withValue(TOP,10);
+        if(t.customClock()||draft.get(TOP)!=10||draft.get(SIZE)!=142||draft.get(SIGNAL)!=100)
+            throw new AssertionError("slider draft changed the saved layout or lost another value");
+        if(draft.withValue(SIZE,142)!=draft||draft.withValue(SIZE,301).get(SIZE)!=0)
+            throw new AssertionError("slider draft should ignore repeats and validate changes");
         for(int all:new int[]{70,100,130})for(int signal:new int[]{70,100,130}){
             t.set(ALL,all);t.set(SIGNAL,signal);
             int prior=0;

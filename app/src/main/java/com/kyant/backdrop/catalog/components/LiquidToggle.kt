@@ -1,6 +1,8 @@
 // Adapted for iOS-Signal from Kyant0/AndroidLiquidGlass (kmp catalog), Apache-2.0.
 package com.kyant.backdrop.catalog.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -21,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -53,7 +56,8 @@ fun LiquidToggle(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     monochrome: Boolean,
-    accentColor: Color
+    accentColor: Color,
+    reduced: Boolean
 ) {
     val currentSelected by androidx.compose.runtime.rememberUpdatedState(selected)
     val currentSelect by androidx.compose.runtime.rememberUpdatedState(onSelect)
@@ -66,6 +70,27 @@ fun LiquidToggle(
     val density = LocalDensity.current
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val dragWidth = with(density) { 20f.dp.toPx() }
+    if (reduced) {
+        var drag by remember { mutableFloatStateOf(Float.NaN) }
+        val position = { if (!drag.isNaN()) drag else if (currentSelected()) 1f else 0f }
+        val gesture = if (!enabled) Modifier else Modifier.pointerInput(isLtr,dragWidth) {
+            detectHorizontalDragGestures(onDragEnd = {
+                val result = position() >= .5f
+                drag = Float.NaN
+                if (result != currentSelected()) currentSelect(result)
+            },onDragCancel = { drag = Float.NaN }) { _, delta ->
+                drag = (position() + (if (isLtr) delta else -delta) / dragWidth).coerceIn(0f,1f)
+            }
+        }
+        Box(modifier.size(64.dp,28.dp).then(gesture).clip(Capsule()).drawBehind {
+            drawRect(lerp(trackColor, accentColor, position()))
+        },contentAlignment = Alignment.CenterStart) {
+            Box(Modifier.size(40.dp,24.dp).graphicsLayer {
+                translationX = (2.dp.toPx()+position()*dragWidth) * if (isLtr) 1f else -1f
+            }.background(if (!isLightTheme && selected()) Color.Black else Color.White,Capsule()))
+        }
+        return
+    }
     val animationScope = rememberCoroutineScope()
     var didDrag by remember { mutableStateOf(false) }
     var fraction by remember { mutableFloatStateOf(if (selected()) 1f else 0f) }
@@ -165,7 +190,7 @@ fun LiquidToggle(
                     shape = { Capsule() },
                     effects = {
                         val progress = dampedDragAnimation.pressProgress
-                        blur(8f.dp.toPx() * (1f - progress))
+                        blur(5f.dp.toPx() * (1f - progress))
                         lens(
                             5f.dp.toPx() * progress,
                             10f.dp.toPx() * progress,

@@ -31,8 +31,19 @@ final class Tuning {
             return String.format(java.util.Locale.ROOT,"%.1f dp",value/10f);
         }
     }
-    private final int[] values=new int[Option.values().length];
-    Tuning(){for(Option o:Option.values())set(o,o.initial);}
+    private final int[] values;
+    Tuning(){
+        Option[] options=Option.values();
+        values=new int[options.length];
+        for(Option o:options)set(o,o.initial);
+    }
+    private Tuning(Tuning source){values=source.values.clone();}
+    Tuning withValue(Option option,int value){
+        if(get(option)==option.valid(value))return this;
+        Tuning draft=new Tuning(this);
+        draft.set(option,value);
+        return draft;
+    }
     void read(java.util.function.ToIntFunction<Option> source){
         for(Option o:Option.values())set(o,source.applyAsInt(o));
     }

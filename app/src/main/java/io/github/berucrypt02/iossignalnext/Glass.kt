@@ -38,7 +38,6 @@ import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.drawPlainBackdrop
 import com.kyant.backdrop.effects.*
 import com.kyant.backdrop.highlight.Highlight
-import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 
 internal enum class Finish(val label: Int, val start: Color, val end: Color) {
@@ -152,19 +151,21 @@ internal fun GlassCard(modifier: Modifier = Modifier, opacity: Float = .68f,
             .42f to palette.tint.copy(alpha), .83f to palette.tint.copy((alpha-.12f).coerceAtLeast(0f)),
             1f to palette.tint.copy((alpha+.05f).coerceAtMost(1f)))
     }
-    Column(modifier.fillMaxWidth().border(1.dp,palette.rim,shape).drawBackdrop(
+    val card = modifier.fillMaxWidth().border(1.dp,palette.rim,shape)
+    if (palette.reduced) {
+        Column(card.clip(shape).background(surface),content = content)
+        return
+    }
+    Column(card.drawBackdrop(
         backdrop = LocalGlassBackground.current, shape = { shape },
         exportedBackdrop = exportedBackdrop,
         effects = {
-            if (!palette.reduced) {
-                vibrancy()
-                blur(8.dp.toPx())
-                lens(9.dp.toPx(), 13.dp.toPx(), depthEffect = true, chromaticAberration = false)
-            }
+            blur(5.dp.toPx())
+            lens(9.dp.toPx(), 11.dp.toPx(), depthEffect = false, chromaticAberration = false)
         },
-        highlight = { if (palette.reduced) null else Highlight.Default.copy(alpha = if (palette.dark) .52f else .79f) },
-        shadow = { if (palette.reduced) null else Shadow(radius = 9.dp, color = palette.shadow) },
-        innerShadow = { if (palette.reduced) null else InnerShadow(radius = 4.dp, alpha = .06f) },
+        highlight = { Highlight.Default.copy(alpha = if (palette.dark) .52f else .79f) },
+        shadow = { Shadow(radius = 6.dp, color = palette.shadow) },
+        innerShadow = { null },
         onDrawSurface = { drawRect(surface) }
     ), content = content)
 }
@@ -172,9 +173,11 @@ internal fun GlassCard(modifier: Modifier = Modifier, opacity: Float = .68f,
 @Composable
 internal fun Action(text: String, modifier: Modifier = Modifier, primary: Boolean = false,
                     enabled: Boolean = true, onClick: () -> Unit) {
+    val stepper = text == "+" || text == "−"
     LiquidButton(onClick, LocalGlassBackground.current, modifier.alpha(if (enabled) 1f else .45f),
+        reduced = colors.reduced || stepper,
         enabled = enabled, surfaceColor = if (primary) colors.primary else colors.secondary) {
-        Label(text, if (text == "+" || text == "−") 21 else 14, if (primary) colors.onPrimary else colors.accent, true, center = true)
+        Label(text, if (stepper) 21 else 14, if (primary) colors.onPrimary else colors.accent, true, center = true)
     }
 }
 
@@ -190,7 +193,8 @@ internal fun Setting(title: String, detail: String, checked: Boolean, enabled: B
             if (detail.isNotEmpty()) Note(detail)
         }
         LiquidToggle({ checked }, change, LocalGlassBackground.current, Modifier.clearAndSetSemantics {}, enabled,
-            monochrome = colors.monochrome, accentColor = if (colors.dark) colors.accent else colors.primary)
+            monochrome = colors.monochrome, accentColor = if (colors.dark) colors.accent else colors.primary,
+            reduced = colors.reduced)
     }
 }
 
@@ -298,7 +302,7 @@ half4 main(float2 p) {
 @Composable
 private fun Screen.GlassWallpaper(wallpaper: LayerBackdrop) {
     val palette = appearance.palette
-    Canvas(Modifier.fillMaxSize().layerBackdrop(wallpaper)) {
+    Canvas(Modifier.fillMaxSize().then(if (palette.reduced) Modifier else Modifier.layerBackdrop(wallpaper))) {
         drawRect(palette.background)
         fun glow(x: Float, y: Float, radius: Float, light: Long, dark: Long) {
             val c = Color(if (night) dark else light)
@@ -363,7 +367,7 @@ internal fun Screen.GlassTabs(pager: PagerState, covered: Boolean, tabs: @Compos
         Box(Modifier.fillMaxSize().then(if (covered) Modifier.clearAndSetSemantics {} else Modifier)) {
             GlassWallpaper(wallpaper)
             if (!covered && !dialogs.busy()) WinterSnow(appearance)
-            Box(Modifier.fillMaxSize().layerBackdrop(pages)) {
+            Box(Modifier.fillMaxSize().then(if (colors.reduced) Modifier else Modifier.layerBackdrop(pages))) {
                 TabPages(pager, Modifier.fillMaxSize(), !covered && !dialogs.busy()) { index ->
                     content(index, wallpaper)
                 }
@@ -396,7 +400,7 @@ internal fun Screen.GlassPage(title: String, state: LazyListState, tabWallpaper:
     CompositionLocalProvider(LocalPalette provides palette, LocalGlassBackground provides wallpaper) {
         Box(Modifier.fillMaxSize().then(if (covered) Modifier.clearAndSetSemantics {} else Modifier)) {
             Box(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxSize().layerBackdrop(list)) {
+                Box(Modifier.fillMaxSize().then(if (palette.reduced) Modifier else Modifier.layerBackdrop(list))) {
                     if (tabWallpaper == null) GlassWallpaper(wallpaper)
                     LazyColumn(Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                         .widthIn(max = 640.dp).fillMaxSize(), state,
@@ -409,7 +413,7 @@ internal fun Screen.GlassPage(title: String, state: LazyListState, tabWallpaper:
                     Box(edge.background(Brush.verticalGradient(0f to palette.tint,.74f to palette.tint,1f to Color.Transparent)))
                 } else {
                     Box(edge.drawPlainBackdrop(page, { RectangleShape }, {
-                        blur(12.dp.toPx())
+                        blur(8.dp.toPx())
                         runtimeShaderEffect("SignalScrollEdge", EDGE, "content") { setFloatUniform("height", size.height) }
                     }, onDrawSurface = {
                         drawRect(Brush.verticalGradient(0f to palette.tint.copy(.80f), .6f to palette.tint.copy(.55f), 1f to Color.Transparent))
@@ -434,7 +438,7 @@ internal fun Screen.GlassPage(title: String, state: LazyListState, tabWallpaper:
                     Box(Modifier.align(Alignment.TopCenter)
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                         .widthIn(max = 640.dp).padding(horizontal = 16.dp).padding(top = top + 73.dp)) {
-                        CompositionLocalProvider(LocalGlassBackground provides page) { pinned(progress()) }
+                        CompositionLocalProvider(LocalGlassBackground provides page) { pinned(if (palette.reduced) 1f else progress()) }
                     }
                 }
             }
@@ -446,7 +450,7 @@ internal fun Screen.GlassPage(title: String, state: LazyListState, tabWallpaper:
 @Composable
 private fun TopButton(icon: Art, label: String, layer: Backdrop, action: () -> Unit) {
     LiquidButton(action, layer, Modifier.size(48.dp).semantics { contentDescription = label },
-        surfaceColor = colors.tint.copy(.52f)) { Symbol(icon) }
+        reduced = colors.reduced, surfaceColor = colors.tint.copy(if (colors.reduced) .94f else .52f)) { Symbol(icon) }
 }
 
 internal class GlassDialogs {

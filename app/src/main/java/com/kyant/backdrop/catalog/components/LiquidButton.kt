@@ -1,6 +1,8 @@
 // Adapted for iOS-Signal from Kyant0/AndroidLiquidGlass (kmp catalog), Apache-2.0.
 package com.kyant.backdrop.catalog.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -12,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
@@ -38,11 +41,20 @@ fun LiquidButton(
     backdrop: Backdrop,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    isInteractive: Boolean = enabled,
+    reduced: Boolean,
     tint: Color = Color.Unspecified,
     surfaceColor: Color = Color.Unspecified,
     content: @Composable RowScope.() -> Unit
 ) {
+    if (reduced) {
+        val shape = Capsule()
+        Row(modifier.clip(shape).background(surfaceColor).border(1.dp,Color.White.copy(.48f),shape)
+            .clickable(enabled = enabled,role = Role.Button,onClick = onClick)
+            .heightIn(min = 48.dp).padding(horizontal = 6.dp,vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp,Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,content = content)
+        return
+    }
     val animationScope = rememberCoroutineScope()
 
     val interactiveHighlight = remember(animationScope) {
@@ -58,10 +70,10 @@ fun LiquidButton(
                 shape = { Capsule() },
                 effects = {
                     vibrancy()
-                    blur(2f.dp.toPx())
+                    blur(1.5f.dp.toPx())
                     lens(12f.dp.toPx(), 24f.dp.toPx())
                 },
-                layerBlock = if (isInteractive) {
+                layerBlock = if (enabled) {
                     {
                         val width = size.width
                         val height = size.height
@@ -107,7 +119,7 @@ fun LiquidButton(
                 onClick = onClick
             )
             .then(
-                if (isInteractive) {
+                if (enabled) {
                     Modifier
                         .then(interactiveHighlight.modifier)
                         .then(interactiveHighlight.gestureModifier)

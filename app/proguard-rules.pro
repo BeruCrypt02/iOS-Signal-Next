@@ -1,0 +1,6 @@
+-keep class io.github.berucrypt02.iossignalnext.Main { *; }
+-keep class io.github.berucrypt02.iossignalnext.R$drawable { public static <fields>; }
+-keep class io.github.berucrypt02.iossignalnext.R$dimen { public static <fields>; }
+-keep class io.github.berucrypt02.iossignalnext.R$string { public static <fields>; }
+-keep enum io.github.berucrypt02.iossignalnext.** { *; }
+-keep class io.github.berucrypt02.iossignalnext.PanelHome { *; }

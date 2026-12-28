@@ -104,7 +104,8 @@ class CheckStyle {
         require("\"iOS-Signal-Next\"".equals(all.get("string/title")), "Unexpected app title");
         require("\"BeruCrypt02\"".equals(all.get("string/edition_author")), "Unexpected credits");
         require(all.containsKey("string/winter_theme") && all.containsKey("string/snow_label"), "Missing winter settings");
-        require(all.containsKey("drawable/launcher_signal") && all.containsKey("drawable/launcher_mono"), "Missing launcher artwork");
+        require(all.containsKey("drawable/launcher_aurora") && all.containsKey("drawable/launcher_peaks")
+                && all.containsKey("drawable/launcher_mono"), "Missing Aurora launcher artwork");
         String manifest=dump(aapt2,"dump","badging",apk);
         require(manifest.contains("package: name='io.github.berucrypt02.iossignalnext'"),"Incorrect package name");
 

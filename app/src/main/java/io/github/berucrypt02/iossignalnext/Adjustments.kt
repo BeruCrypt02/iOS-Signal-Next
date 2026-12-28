@@ -99,10 +99,9 @@ private fun Panel.editLayout(group: Group) = dialogs.show {
         if (!connected) Label(stringResource(R.string.apply_requires_scope),13,colors.warn)
         group.options.forEach { option ->
             val n = draft.get(option)
-            val step = if (option in listOf(TOP,BOTTOM,LEFT,RIGHT)) 10 else 1
+            val step = when (option) { TOP, BOTTOM, LEFT, RIGHT -> 10; else -> 1 }
             AdjustSlider(option.title,option.display(n),n,option.min,option.max,step,{ next ->
-                draft = Tuning().apply { read(draft::get); set(option,next) }
-
+                draft = draft.withValue(option,next)
             })
         }
     }
@@ -124,13 +123,13 @@ internal fun AdjustSlider(title: String, display: String, value: Int, min: Int, 
             Action("−",Modifier.size(48.dp).semantics { contentDescription = decrease }) {
                 change((value-step).coerceAtLeast(min)); finished()
             }
-            LiquidSlider({ value.toFloat() },{ change(snap(it)) },range,.01f,LocalGlassBackground.current,
+            LiquidSlider(value.toFloat(),{ change(snap(it)) },range,
                 Modifier.weight(1f).height(49.dp).semantics {
                     contentDescription = title
                     stateDescription = display
                     progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(),range,(max-min)/step-1)
                     setProgress { change(snap(it)); finished(); true }
-                },finished, monochrome = colors.monochrome, accentColor = colors.accent)
+                },finished, reduced = colors.reduced, accentColor = colors.accent)
             Action("+",Modifier.size(48.dp).semantics { contentDescription = increase }) {
                 change((value+step).coerceAtMost(max)); finished()
             }

@@ -11,7 +11,7 @@
     <string name="snow_label">Snowfall</string>
     <string name="snow_hint">Show falling snow in the app.</string>
     <string name="reduce_effects">Reduce effects</string>
-    <string name="reduce_hint">Pause snowfall and turn off blur on cards and headers.</string>
+    <string name="reduce_hint">Switch sections instantly and turn off blur, lens effects and snowfall.</string>
     <string name="blue_theme">Ocean</string>
     <string name="sunset_theme">Sunset</string>
     <string name="monochrome_theme">Graphite</string>

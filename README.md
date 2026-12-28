@@ -10,7 +10,7 @@
   <a href="https://github.com/BeruCrypt02/iOS-Signal-Next/issues">Report an issue</a>
 </p>
 
-**0.1.0** · [BeruCrypt02](https://github.com/BeruCrypt02) · `io.github.berucrypt02.iossignalnext`
+**0.1.1** · [BeruCrypt02](https://github.com/BeruCrypt02) · `io.github.berucrypt02.iossignalnext`
 
 Choose a winter scene in **About → Appearance** or put a snowflake next to the clock under **Icons → Clock icons → Idle icon**. You can try both in the app before enabling the module.
 
@@ -45,7 +45,7 @@ Android installs iOS-Signal-Next as a separate app. You can keep the original in
 
 Tap or drag the bottom bar to switch between **Layout**, **Icons**, **Presets** and **About**. Tap the current tab to scroll back to the top.
 
-Under **About → Appearance**, choose **Winter** (default), **Ocean**, **Sunset** or **Graphite**. Each palette follows the system light or dark setting. Turn off **Snowfall** to keep the winter scene still. **Reduce effects** pauses snowfall and disables blur on cards and headers in all themes. These choices stay in the settings app.
+Under **About → Appearance**, choose **Winter** (default), **Ocean**, **Sunset** or **Graphite**. Each palette follows the system light or dark setting. Turn off **Snowfall** to keep the winter scene still. **Reduce effects** pauses snowfall, removes blur and switches tabs and icon settings instantly. You can still swipe between pages and drag the tab indicator. These choices stay in the settings app.
 
 Open **Icons** to change the clock, back link, notifications, network indicators, battery or gesture bar. Tap the back arrow or use the system back gesture to return to your previous scroll position.
 
@@ -192,7 +192,9 @@ On Windows, use PowerShell:
 .\gradlew.bat "-Pandroid.overridePathCheck=true" :app:assembleDebug :app:check
 ```
 
-`:app:check` runs the status bar, preset and release tests, lint and the debug APK resource checks. Find the debug APK at `app/build/outputs/apk/debug/app-debug.apk`. Use `:app:assembleRelease` to build an unsigned release APK, then sign your local build with your own key.
+`:app:check` runs the status bar, slider, preset and release tests, lint and the debug APK resource checks. Find the debug APK at `app/build/outputs/apk/debug/app-debug.apk`. Use debug builds for local development.
+
+`:app:assembleRelease` produces an unsigned, R8-optimized APK. The release settings panel checks the installed package and signing certificate before it opens. This helps identify repackaged builds. It cannot prevent changes to the public source. The check runs only in the settings app, so System UI never depends on a package lookup for this check.
 
 Pass `-PsystemUiApk=<path>` to check System UI resource names or `-PstyleReferenceApk=<path>` to compare against a reference overlay APK. Expect differences from older references for the no-SIM icon and for dual SIM when the primary SIM has no service.
 

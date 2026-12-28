@@ -1,6 +1,7 @@
 package io.github.berucrypt02.iossignalnext
 
 import androidx.compose.foundation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.pager.rememberPagerState
@@ -18,6 +19,7 @@ import com.kyant.backdrop.catalog.components.*
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawPlainBackdrop
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -85,6 +87,11 @@ internal class Panel : Screen() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
+        if (!BuildConfig.DEBUG && !hasReleaseSignature()) {
+            toast(getString(R.string.unverified_release))
+            finish()
+            return
+        }
         enableEdgeToEdge()
         // ColorOS 17 only delivered the initial BackEvent until the attached window
         // received a layout update. Keep the existing IME mode and window format.
@@ -100,10 +107,11 @@ internal class Panel : Screen() {
             val stack = rememberSaveable { navBackStackOf(PanelHome) }
             val preview = remember { BackPreview() }
             val radius = rememberNavSystemCornerRadius()
-            NavDisplay(backStack = stack, transition = NavTransitions.Expansion,
+            val reduced = appearance.palette.reduced
+            NavDisplay(backStack = stack, transition = if (reduced) NavTransitions.None else NavTransitions.Expansion,
                 effects = NavDisplayEffects(cornerClipRadius = radius),
                 modifier = Modifier.background(lerp(appearance.palette.background, Color.Black, .3f))
-                    .graphicsLayer { preview.transform(this, radius) }) {
+                    .graphicsLayer { if (!reduced) preview.transform(this, radius) }) {
                 entry<PanelHome> {
                     Home(covered = stack.last() != PanelHome) { target ->
                         if (stack.last() == PanelHome) {
@@ -124,30 +132,42 @@ internal class Panel : Screen() {
         }
     }
 
+    private fun hasReleaseSignature(): Boolean {
+        val digest = "88af94d1e2b922695a56eec6e07e5bd4a07ea282db289eb8cd00753ccfaeb353".hexToByteArray()
+        return packageName == APP && packageManager.hasSigningCertificate(packageName,digest,PackageManager.CERT_INPUT_SHA256)
+    }
+
     @Composable
     private fun Home(covered: Boolean, open: (IconPage) -> Unit) {
         val pager = rememberPagerState { titles.size }
         val scroll = List(titles.size) { rememberLazyListState() }
         val scope = rememberCoroutineScope()
+        val reduced = appearance.palette.reduced
+        suspend fun selectTab(index: Int) {
+            if (reduced) pager.scrollToPage(index)
+            else pager.animateScrollToPage(index, animationSpec = tween(240))
+        }
         LaunchedEffect(pager.settledPage) { if (pager.settledPage == 2) catalog.enter() }
         GlassTabs(pager, covered, tabs = { layer ->
             LiquidBottomTabs(
-                selectedTabIndex = { pager.targetPage },
+                reduced = reduced,
                 pagePosition = { pager.currentPage + pager.currentPageOffsetFraction },
-                onTabSelected = { pager.animateScrollToPage(it) },
+                onTabSelected = { selectTab(it) },
                 backdrop = layer, tabsCount = titles.size, monochrome = colors.monochrome, accentColor = colors.accent
             ) {
                 titles.forEachIndexed { i, title ->
                     LiquidBottomTab({
                         scope.launch {
-                            if (pager.currentPage == i && !pager.isScrollInProgress) scroll[i].animateScrollToItem(0)
-                            else pager.animateScrollToPage(i)
+                            if (pager.currentPage == i && !pager.isScrollInProgress) {
+                                if (reduced) scroll[i].scrollToItem(0) else scroll[i].animateScrollToItem(0)
+                            } else selectTab(i)
                         }
                     }, Modifier.semantics { selected = pager.currentPage == i; contentDescription = getString(title) }) {
-                        Symbol(icons[i], side = 22.dp)
+                        val tint = if (pager.currentPage == i) colors.accent else colors.ink
+                        Symbol(icons[i], tint, 22.dp)
                         val size = (12f / LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
                         androidx.compose.foundation.text.BasicText(getString(labels[i]),
-                            style = androidx.compose.ui.text.TextStyle(color = colors.ink, fontSize = size,
+                            style = androidx.compose.ui.text.TextStyle(color = tint, fontSize = size,
                                 fontWeight = FontWeight.SemiBold), maxLines = 1)
                     }
                 }
@@ -505,7 +525,7 @@ internal class Panel : Screen() {
                     val bottom = if (index == IconPage.entries.lastIndex) glassCardRadius else 0.dp
                     val outline = RoundedCornerShape(top, top, bottom, bottom)
                     Entry(getString(page.title), summary(page), page.art, Color(page.tint),
-                        modifier = Modifier.navTransitionSource(
+                        modifier = if (colors.reduced) Modifier else Modifier.navTransitionSource(
                             page, cornerRadius = maxOf(top, bottom), containerColor = colors.background,
                             shape = outline
                         ).drawPlainBackdrop(glass, { outline }, {})) { open(page) }

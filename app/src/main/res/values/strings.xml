@@ -1,5 +1,6 @@
 <resources>
  <string name="title" translatable="false">iOS-Signal-Next</string>
+ <string name="unverified_release">Unrecognized signature. Install iOS-Signal-Next from BeruCrypt02 on GitHub.</string>
  <string name="about_intro">Status bar and gesture controls for OnePlus and OPPO phones running ColorOS 17.</string>
  <string name="about">Rounded signal bars, Wi-Fi, a horizontal battery and a charging bolt. Customize network labels, data arrows, the VPN badge and bolt position. Applies only to System UI.</string>
 </resources>

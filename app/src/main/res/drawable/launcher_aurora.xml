@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="300" android:viewportHeight="300">
+    <group android:translateX="50" android:translateY="50">
+        <path android:pathData="M-50,-50H250V250H-50Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="0" android:startY="0" android:endX="26" android:endY="200">
+                    <item android:offset="0" android:color="#090D39"/>
+                    <item android:offset="0.55" android:color="#114889"/>
+                    <item android:offset="1" android:color="#4ECFE9"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillAlpha="0.7" android:pathData="M-50,-50H116Q66,92 1,124L-50,150Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="-5" android:startY="-20" android:endX="49" android:endY="131">
+                    <item android:offset="0" android:color="#0055F1FF"/>
+                    <item android:offset="0.72" android:color="#3EFFD9"/>
+                    <item android:offset="1" android:color="#A5FFBD"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillAlpha="0.82" android:pathData="M250,-50V56L200,55Q144,58 39,133Q94,73 123,-13L135,-50Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="39" android:startY="-35" android:endX="83" android:endY="136">
+                    <item android:offset="0" android:color="#0055F1FF"/>
+                    <item android:offset="0.72" android:color="#3EFFD9"/>
+                    <item android:offset="1" android:color="#A5FFBD"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#FFFFFF" android:pathData="M75,36Q77,51 91,54Q77,57 75,72Q73,57 59,54Q73,51 75,36ZM46,43a2,2 0,1 0,4 0a2,2 0,1 0,-4 0M96.4,29a1.6,1.6 0,1 0,3.2 0a1.6,1.6 0,1 0,-3.2 0M150,67a2,2 0,1 0,4 0a2,2 0,1 0,-4 0M29.5,78a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0"/>
+    </group>
+</vector>
