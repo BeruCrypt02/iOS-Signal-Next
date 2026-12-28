@@ -214,7 +214,7 @@ git tag v0.1.1
 git push origin v0.1.1
 ```
 
-After verifying the signing certificate, the workflow saves the signed APK and `CHANGELOG.md` as Actions artifacts and attaches the APK to a GitHub release in this private repository.
+After verifying the signing certificate, the workflow publishes the APK and release notes directly to GitHub Releases. To retry an unpublished tag, open **Actions → Release iOS-Signal-Next → Run workflow** on `main` and enter the existing tag. The workflow builds the tagged source.
 
 For custom release notes, use `git tag -a` and put a blank line between the title and the Markdown body. Without a body, the workflow lists non-merge commit titles since the previous release tag.
 

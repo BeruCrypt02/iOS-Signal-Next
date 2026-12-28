@@ -3,6 +3,12 @@ name: Release iOS-Signal-Next
 on:
   push:
     tags: ['v[0-9]*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (e.g. v0.1.0)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -12,6 +18,8 @@ jobs:
     if: ${{ !github.event.deleted }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     defaults:
       run:
         shell: bash
@@ -28,10 +36,17 @@ jobs:
 
       - name: Build release and verify the tag
         run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]{1,9}(\.[0-9]{1,9}){0,3}$ ]]; then
+            echo "::error::Invalid release tag"
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            git checkout --detach "refs/tags/$RELEASE_TAG"
+          fi
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0"
           ./gradlew --no-daemon :app:assembleRelease
           version=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["elements"][0]["versionName"])' < app/build/outputs/apk/release/output-metadata.json)
-          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]{1,9}(\.[0-9]{1,9}){0,3}$ || "$GITHUB_REF_NAME" != "v$version" ]]; then
+          if [[ "$RELEASE_TAG" != "v$version" ]]; then
             echo "::error::Release tag must match the APK version v$version"
             exit 1
           fi
@@ -44,16 +59,16 @@ jobs:
           if [[ -n "$previous" ]]; then
             range="refs/tags/$previous..HEAD"
           fi
-          notes=$(git tag --list "$GITHUB_REF_NAME" --format='%(if:equals=tag)%(objecttype)%(then)%(contents:body)%(end)')
+          notes=$(git tag --list "$RELEASE_TAG" --format='%(if:equals=tag)%(objecttype)%(then)%(contents:body)%(end)')
           {
-            printf '## %s release notes\n\n' "$GITHUB_REF_NAME"
+            printf '## %s release notes\n\n' "$RELEASE_TAG"
             if [[ -n "$notes" ]]; then
               printf '%s\n' "$notes"
             else
               git log --no-merges --format='- %s (%h)' "$range" --
             fi
             if [[ -n "$previous" ]]; then
-              printf '\n[Full changelog](%s/%s/compare/%s...%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$GITHUB_REF_NAME"
+              printf '\n[Full changelog](%s/%s/compare/%s...%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$RELEASE_TAG"
             fi
           } > dist/CHANGELOG.md
           cat dist/CHANGELOG.md >> "$GITHUB_STEP_SUMMARY"
@@ -74,7 +89,7 @@ jobs:
           trap 'rm -f "$keystore"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
           signer="$ANDROID_HOME/build-tools/37.0.0/apksigner"
-          apk="dist/iOS-Signal-Next-$GITHUB_REF_NAME.apk"
+          apk="dist/iOS-Signal-Next-$RELEASE_TAG.apk"
           args=()
           if [[ -n "$KEY_ALIAS" ]]; then
             args+=(--ks-key-alias "$KEY_ALIAS")
@@ -89,18 +104,9 @@ jobs:
             exit 1
           fi
 
-      - name: Save the APK and release notes
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: iOS-Signal-Next-${{ github.ref_name }}
-          path: |
-            dist/iOS-Signal-Next-${{ github.ref_name }}.apk
-            dist/CHANGELOG.md
-          if-no-files-found: error
-
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "dist/iOS-Signal-Next-$GITHUB_REF_NAME.apk" \
-            --verify-tag --title "iOS-Signal-Next $GITHUB_REF_NAME" --notes-file dist/CHANGELOG.md
+          gh release create "$RELEASE_TAG" "dist/iOS-Signal-Next-$RELEASE_TAG.apk" \
+            --verify-tag --title "iOS-Signal-Next $RELEASE_TAG" --notes-file dist/CHANGELOG.md
